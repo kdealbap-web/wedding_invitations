@@ -1,77 +1,76 @@
 /* ─── Plantilla de boda «wedding» ───
    Va encima de xv.css (las dos clases en #app): la maqueta es la del 15 y aquí
-   solo se repinta. Azul empolvado (#C7D6E8) y verde hoja (#D6E2B6) de la pareja,
-   sobre un marfil frío; el oro rosa pasa a plata azulada y el texto a azul tinta.
+   solo se repinta. Baby blue tono sobre tono, como pidió la pareja y como los
+   sobres estampados de sus referencias: fondo, tarjetas y acentos son el mismo
+   azul en varias luces, con el texto en azul tinta. El único verde está en las
+   hojas de las hortensias (Hortensia.jsx), donde lo pone la naturaleza.
    Lo que xv.css escribe con color fijo (no con token) se repisa abajo, regla a regla. */
 
 .tpl-wedding{
-  --marfil:#F8FAFC;                       /* marfil frío */
-  --champan:#EAF0F7;                      /* azul empolvado muy claro */
-  --rubor:#EFF4E4;                        /* verde hoja muy claro */
-  --rosa:#C7D6E8;                         /* powder blue */
-  --hoja:#D6E2B6;                         /* soft leaf */
-  --hoja-dk:#6F8447;                      /* hoja profunda, para trazos */
-  --malva:#3E5C82;                        /* azul profundo: acentos de texto (6,6:1) */
-  --tinta:#1F3046;                        /* azul tinta: texto (13:1) */
-  --tinta-2:#46566B;                      /* texto secundario (7:1) */
-  --acc:#9FB6D1;--acc-dk:#56708F;
-  --gold:#3E5C82;
-  --olive:#5E7240;
-  --metal:linear-gradient(105deg,#a9bed8 0%,#d5e1ee 30%,#f1f5fa 50%,#bccde2 72%,#a9bed8 100%);
-  --metal-txt:linear-gradient(100deg,#2c4565 0%,#41618a 28%,#5a7ba3 50%,#41618a 74%,#2c4565 100%);
-  --linea:rgba(126,154,190,.55);
-  --tarjeta:rgba(248,250,252,.82);
+  --marfil:#F6FAFE;                       /* blanco con un velo azul */
+  --champan:#E3EEF9;                      /* baby blue muy claro: cajas dentro de la tarjeta */
+  --rubor:#DCEAF8;                        /* baby blue claro: la cuenta regresiva */
+  --rosa:#BFD8F0;                         /* baby blue */
+  --hoja:#BFD8F0;                         /* (era el verde hoja) acentos chicos */
+  --hoja-dk:#5E86B4;                      /* azul medio: trazos y casillas marcadas */
+  --malva:#3A6293;                        /* azul profundo: acentos de texto (6,4:1) */
+  --tinta:#1E3550;                        /* azul tinta: texto (12:1) */
+  --tinta-2:#4A6079;                      /* texto secundario (6,5:1) */
+  --acc:#A9C8E6;--acc-dk:#5679A3;
+  --gold:#3A6293;
+  --olive:#4A6079;
+  --metal:linear-gradient(105deg,#a8c7e6 0%,#d3e5f6 30%,#f4f9fe 50%,#c0d8ef 72%,#a8c7e6 100%);
+  --metal-txt:linear-gradient(100deg,#2b4f7c 0%,#3f69a0 28%,#5f8bc0 50%,#3f69a0 74%,#2b4f7c 100%);
+  --linea:rgba(120,160,206,.55);
+  --tarjeta:rgba(244,249,254,.84);
 }
 
 .tpl-xv.tpl-wedding .sec-c{box-shadow:0 0 0 1.5px var(--linea),0 0 0 5px rgba(248,250,252,.4),0 24px 50px -22px rgba(31,48,70,.5)}
-@supports(backdrop-filter:blur(1px)){.tpl-xv.tpl-wedding .sec-c{background:rgba(248,250,252,.74)}}
-.tpl-xv.tpl-wedding .div-line{background:linear-gradient(90deg,transparent,#9fb6d1 60%,#56708f)}
-.tpl-xv.tpl-wedding .div-line:last-child{background:linear-gradient(270deg,transparent,#9fb6d1 60%,#56708f)}
+@supports(backdrop-filter:blur(1px)){.tpl-xv.tpl-wedding .sec-c{background:rgba(240,247,254,.76)}}
+.tpl-xv.tpl-wedding .div-line{background:linear-gradient(90deg,transparent,#a8c7e6 60%,#5679a3)}
+.tpl-xv.tpl-wedding .div-line:last-child{background:linear-gradient(270deg,transparent,#a8c7e6 60%,#5679a3)}
 .tpl-xv.tpl-wedding .div-dot{background:var(--hoja);box-shadow:0 0 0 1px var(--hoja-dk)}
-.tpl-xv.tpl-wedding .btn-acc{color:var(--tinta);box-shadow:0 0 0 1px #9fb6d1,0 6px 16px rgba(62,92,130,.25)}
+.tpl-xv.tpl-wedding .btn-acc{color:var(--tinta);box-shadow:0 0 0 1px #a8c7e6,0 6px 16px rgba(62,92,130,.25)}
 .tpl-xv.tpl-wedding .btn-acc:hover{background:linear-gradient(105deg,#b6c9df,#f4f7fb 50%,#b6c9df)}
 .tpl-xv.tpl-wedding #audio-btn,.tpl-xv.tpl-wedding #autoplay-btn,.tpl-xv.tpl-wedding .narr,.tpl-xv.tpl-wedding #nav-pos{background:rgba(248,250,252,.88)}
-.tpl-xv.tpl-wedding #autoplay-btn.active{background:var(--metal);color:var(--tinta);border-color:#9fb6d1}
+.tpl-xv.tpl-wedding #autoplay-btn.active{background:var(--metal);color:var(--tinta);border-color:#a8c7e6}
 .tpl-xv.tpl-wedding .nd-ico{background:rgba(248,250,252,.9)}
 .tpl-xv.tpl-wedding .nd.active .nd-ico{border-color:#8aa3c2;box-shadow:0 0 0 3px rgba(248,250,252,.55)}
 .tpl-xv.tpl-wedding .nd.active .nd-ico svg{stroke:var(--tinta)}
 
 /* Decoración fija: el degradado #xv-metal de XDecoracion, repintado por CSS
-   (stop-color gana al atributo), y los destellos en azul y hoja */
+   (stop-color gana al atributo), y los destellos en azul *
 .tpl-wedding #xv-metal stop:nth-child(1),.tpl-wedding #xv-metal stop:nth-child(5){stop-color:#4f6c92}
 .tpl-wedding #xv-metal stop:nth-child(2),.tpl-wedding #xv-metal stop:nth-child(4){stop-color:#7f9bbf}
 .tpl-wedding #xv-metal stop:nth-child(3){stop-color:#b7c9df}
-.tpl-wedding .xv-marco{border-image:linear-gradient(160deg,rgba(126,154,190,.85),rgba(126,154,190,.12) 40%,rgba(126,154,190,.12) 60%,rgba(126,154,190,.85)) 1}
+.tpl-wedding .xv-marco{border-image:linear-gradient(160deg,rgba(120,160,206,.85),rgba(120,160,206,.12) 40%,rgba(120,160,206,.12) 60%,rgba(120,160,206,.85)) 1}
 .tpl-wedding .xv-chispa{background:linear-gradient(135deg,#ffffff,#a9bed8)}
-.tpl-wedding .xv-chispa:nth-child(3n){background:linear-gradient(135deg,#f6f9ee,#b9c995)}
+.tpl-wedding .xv-chispa:nth-child(3n){background:linear-gradient(135deg,#ffffff,#cfe2f5)}
 
-/* Cuenta regresiva y lista de la tarjeta en verde hoja: el segundo color */
-.tpl-wedding .xv-cd-i{background:var(--rubor);border-color:rgba(111,132,71,.35)}
+/* Cuenta regresiva y lista de la tarjeta en baby blue */
+.tpl-wedding .xv-cd-i{background:var(--rubor);border-color:var(--linea)}
 .tpl-wedding .xv-miembros li::before{color:var(--hoja-dk)}
 .tpl-wedding .xv-tono-c{box-shadow:0 0 0 1px var(--linea),0 6px 14px rgba(31,48,70,.22)}
 
 /* RSVP */
 .tpl-xv.tpl-wedding .ff input::placeholder{color:#6f7f93}
 .tpl-xv.tpl-wedding .ff input:focus{box-shadow:0 0 0 3px rgba(62,92,130,.18)}
-.tpl-xv.tpl-wedding .choice-lbl.selected{border-color:#9fb6d1;color:var(--tinta)}
+.tpl-xv.tpl-wedding .choice-lbl.selected{border-color:#a8c7e6;color:var(--tinta)}
 .tpl-xv.tpl-wedding .choice-lbl.selected .choice-radio{border-color:var(--tinta);background:var(--tinta)}
-.tpl-xv.tpl-wedding .member-chk.checked{background:rgba(214,226,182,.45);border-color:var(--hoja-dk)}
+.tpl-xv.tpl-wedding .member-chk.checked{background:rgba(191,216,240,.5);border-color:var(--hoja-dk)}
 .tpl-xv.tpl-wedding .member-chk.checked .member-check-icon{background:var(--hoja-dk);border-color:var(--hoja-dk)}
 .tpl-xv.tpl-wedding .rsvp-confirmed-badge.soft svg{fill:rgba(199,214,232,.6)}
 
 /* Crédito */
-.tpl-xv.tpl-wedding .hecho-por{--hp-lacre:#9fb6d1;background:rgba(248,250,252,.72);box-shadow:0 0 0 1px var(--linea);margin-top:1.1rem}
+.tpl-xv.tpl-wedding .hecho-por{--hp-lacre:#a8c7e6;background:rgba(248,250,252,.72);box-shadow:0 0 0 1px var(--linea);margin-top:1.1rem}
 
 /* Escritorio: el panel de la foto con marco plata azulada */
 @media(min-width:1024px){
-  .tpl-xv.tpl-wedding .sec-foto{box-shadow:0 0 0 1.5px #9fb6d1,0 0 0 7px rgba(248,250,252,.4),0 30px 60px -20px rgba(31,48,70,.5)}
+  .tpl-xv.tpl-wedding .sec-foto{box-shadow:0 0 0 1.5px #a8c7e6,0 0 0 7px rgba(248,250,252,.4),0 30px 60px -20px rgba(31,48,70,.5)}
 }
 
 /* ─── Hero: la pareja y la hortensia ─── */
-.wd-hortensia{width:76px;height:52px;margin-bottom:.4rem}
-.wd-petalo{fill:#c7d6e8;stroke:#56708f;stroke-width:.45}
-.wd-centro{fill:#3e5c82}
-.wd-hoja{fill:var(--hoja);stroke:var(--hoja-dk);stroke-width:.6}
+.wd-hortensia{width:clamp(96px,26vw,132px);height:auto;margin:-.4rem 0 .1rem;filter:drop-shadow(0 6px 10px rgba(30,53,80,.18))}
 .wd-novios{font-size:clamp(2.9rem,12vw,5.6rem);line-height:1.02}
 .wd-y{display:block;font-family:var(--fd);font-style:italic;font-weight:500;font-size:.42em;line-height:1.2;-webkit-text-fill-color:var(--hoja-dk);color:var(--hoja-dk)}
 .tpl-wedding .xv-det-h{white-space:normal}   /* la hora trae recepción y ceremonia */
@@ -98,3 +97,22 @@
 }
 /* El cierre del 15 es una horizontal entera (contain); aquí es vertical y se encuadra como las demás */
 @media(max-width:1023px){.tpl-xv.tpl-wedding #x10 .sec-foto{object-fit:cover}}
+
+/* ─── Hortensias en las esquinas de la pantalla ───
+   Asoman cortadas por el borde, como un ramo apoyado sobre la papelería. Por
+   encima de la foto y debajo de los controles; nunca tapan la tarjeta. */
+.wd-flores{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.wd-ef{position:absolute;width:clamp(150px,34vw,230px);height:auto;filter:drop-shadow(0 8px 14px rgba(30,53,80,.22))}
+.wd-ef1{top:-22px;left:-30px;transform:rotate(165deg)}
+.wd-ef2{bottom:-26px;right:-34px;transform:rotate(-20deg)}
+.tpl-wedding .xv-esq{display:none}            /* la filigrana del 15: aquí las esquinas son flores */
+@media(max-width:500px){.wd-ef{width:140px}.wd-ef1{top:-26px;left:-34px}.wd-ef2{bottom:-30px;right:-40px}}
+
+/* La hortensia de la tarjeta del sobre, en lugar de la corona del 15 */
+.wd-sobre-flor{width:calc(var(--u) * 26);height:auto;margin-bottom:calc(var(--u) * -1)}
+
+/* El marco del texto en la tarjeta del sobre: azul en vez de oro rosa */
+#sb-foil stop:nth-child(1),#sb-foil stop:nth-child(5){stop-color:#3b5f8a}
+#sb-foil stop:nth-child(2),#sb-foil stop:nth-child(4){stop-color:#7fa4cf}
+#sb-foil stop:nth-child(3){stop-color:#cfe1f3}
+.wd-novios + .xv-apellido{margin-top:.7rem}   /* la cola de la «J» de Parisienne bajaba hasta los nombres completos */

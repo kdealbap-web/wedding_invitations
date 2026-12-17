@@ -52,6 +52,7 @@ const CAMPOS = [
   ['novio',                'Boda · novio',            'Antony'],
   ['novia',                'Boda · novia',            'María José'],
   ['monograma',            'Monograma (lacre)',       'AM'],
+  ['musica.youtube',       'Música · ID de YouTube',  'jh-zyj3HiYQ'],
 ]
 const AREAS = [
   ['mensaje',            'Mensaje'],

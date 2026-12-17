@@ -14,15 +14,19 @@ export const TEMAS_SOBRE = {
     '--sb-tinta': '#43202f', '--sb-tinta-2': '#7b4c58',
     '--sb-script': "'Parisienne',cursive", '--sb-disp': "'Playfair Display',Georgia,serif",
   },
-  // Lino azul empolvado, forro verde hoja y lacre plata azulada
+  // Baby blue tono sobre tono, como los sobres estampados en seco: el fondo, el
+  // papel y el forro son el mismo azul en tres luces; el lacre y la cinta, marfil
   wedding: {
-    '--sb-v1': '#41597a', '--sb-v2': '#2b3f5a', '--sb-v3': '#14202f',
-    '--sb-papel': '#dbe5f1', '--sb-papel-2': '#c7d6e8',
-    '--sb-carta': '#fbfcf9',
-    '--sb-forro': '#b9c995', '--sb-forro-2': '#eef3e0',
-    '--sb-cera': '#9fb4cf', '--sb-cera-luz': '#f1f5fa',
-    '--sb-cinta': '#a9bd86', '--sb-cinta-2': '#7d935a',
-    '--sb-tinta': '#22344a', '--sb-tinta-2': '#4f6680',
+    '--sb-v1': '#c6dbef', '--sb-v2': '#a9c6e4', '--sb-v3': '#86a9cf',
+    '--sb-papel': '#c3d9ef', '--sb-papel-2': '#b2cce8',
+    '--sb-carta': '#fbfdff',
+    '--sb-forro': '#e2edf8', '--sb-forro-2': '#f6f9fd',
+    '--sb-cera': '#ebe4d4', '--sb-cera-luz': '#fffdf7',
+    '--sb-cinta': '#f1ece1', '--sb-cinta-2': '#d4cab5',
+    '--sb-tinta': '#24405f', '--sb-tinta-2': '#4d6a8b',
+    '--sb-luz': '#2c4a6e',
+    '--sb-hondo': '34,62,98', '--sb-penumbra': '46,78,118',   // sombras del interior en azul, no en ciruela
+    '--sb-oro': 'linear-gradient(100deg,#3b5f8a,#5d83b0 28%,#93b4d8 48%,#5d83b0 66%,#3b5f8a)',
     '--sb-script': "'Parisienne',cursive", '--sb-disp': "'Playfair Display',Georgia,serif",
   },
 }

@@ -5,6 +5,7 @@ import { Cargador, NoEncontrada, NoActiva, EventoFinalizado } from './Estado'
 import InvitacionCerrada from '../components/InvitacionCerrada'
 import Sobre from './Sobre'
 import { TEMAS_SOBRE, sobreDelHost } from './temasSobre'
+import Grabado from '../eventos/wedding/Grabado'   // liviano: el sobre de carga ya sale estampado
 
 // Mientras responde la red se ve el sobre cerrado, sin poder tocarlo todavía, y
 // ya con los colores del evento: el subdominio lo dice y, si no, la última
@@ -14,7 +15,7 @@ const ultimaPlantilla = () => { try { return localStorage.getItem(CLAVE_PLANTILL
 const Espera = () => {
   const s = sobreDelHost() || { plantilla: ultimaPlantilla(), monograma: ultimaPlantilla() === 'xv' ? '15' : '' }
   if (s.plantilla === 'boda') return <Cargador />
-  return <Sobre listo={false} tema={TEMAS_SOBRE[s.plantilla]} monograma={s.monograma} />
+  return <Sobre listo={false} tema={TEMAS_SOBRE[s.plantilla]} monograma={s.monograma} grabado={s.plantilla === 'wedding' ? <Grabado /> : null} />
 }
 
 // ─── La invitación: /i/:token ───

@@ -60,10 +60,10 @@
 
 /* El interior por la garganta: forro en penumbra */
 .s-dentro{left:.4%;right:.4%;top:0;height:60%;z-index:1;
-  background:linear-gradient(rgba(60,14,34,.55),rgba(60,14,34,.3) 40%,rgba(60,14,34,.28)),var(--sb-forro)}
+  background:linear-gradient(rgba(var(--sb-hondo,60,14,34),.55),rgba(var(--sb-hondo,60,14,34),.3) 40%,rgba(var(--sb-hondo,60,14,34),.28)),var(--sb-forro)}   /* --sb-hondo: la sombra del interior, en r,g,b */
 
 .s-cuerpo{inset:0;width:100%;height:100%;z-index:4}
-.s-penumbra{left:0;right:0;top:0;height:33%;z-index:3;pointer-events:none;background:linear-gradient(rgba(104,52,44,.3),rgba(104,52,44,.08))}
+.s-penumbra{left:0;right:0;top:0;height:33%;z-index:3;pointer-events:none;background:linear-gradient(rgba(var(--sb-penumbra,104,52,44),.3),rgba(var(--sb-penumbra,104,52,44),.08))}
 .s-mezcla{mix-blend-mode:soft-light}
 
 /* ─── Solapa: dos caras que giran sobre la bisagra ─── */

@@ -11,6 +11,8 @@ import {
   XDecoracion, Orn, useCuentaRegresiva,
 } from '../xv/secciones'
 import '../xv/xv.css'
+import Hortensia from './Hortensia'
+import Grabado from './Grabado'
 import './wedding.css'
 
 // ─── Plantilla «wedding» ───
@@ -37,28 +39,13 @@ const ICONOS = {
 
 const TEMA_SOBRE = TEMAS_SOBRE.wedding   // en invitacion/temasSobre.js: también lo usa el sobre de carga
 
-// ─── Hortensia: un ramillete de florecillas de cuatro pétalos con dos hojas ───
-const FLORES = [[32, 14, 1], [22, 18, .9], [42, 18, .9], [27, 26, 1], [37, 26, 1], [32, 20, .8], [18, 27, .8], [46, 27, .8], [32, 31, .9]]
-const Hortensia = () => (
-  <svg className="wd-hortensia" viewBox="0 0 64 44" aria-hidden="true">
-    <path className="wd-hoja" d="M14 38c4-8 11-9 16-7-4 6-10 9-16 7z" />
-    <path className="wd-hoja" d="M50 38c-4-8-11-9-16-7 4 6 10 9 16 7z" />
-    {FLORES.map(([x, y, s], i) => (
-      <g key={i} transform={`translate(${x} ${y}) scale(${s}) rotate(${i * 23})`}>
-        <path className="wd-petalo" d="M0-5c2 0 3 2 0 5-3-3-2-5 0-5zM5 0c0 2-2 3-5 0 3-3 5-2 5 0zM0 5c-2 0-3-2 0-5 3 3 2 5 0 5zM-5 0c0-2 2-3 5 0-3 3-5 2-5 0z" />
-        <circle r=".9" className="wd-centro" />
-      </g>
-    ))}
-  </svg>
-)
-
 function WHero() {
   const { event } = useGuest()
   const cfg = event?.config || {}
   const cd = useCuentaRegresiva(event?.fecha)
   return (
     <>
-      <Hortensia />
+      <Hortensia className="wd-hortensia" seed={7} />
       <p className="xv-eyebrow">{cfg.eyebrow || 'Nos casamos'}</p>
       <h1 className="xv-nombre wd-novios">
         {cfg.novio}<span className="wd-y">&amp;</span>{cfg.novia}
@@ -97,6 +84,14 @@ function WVestuario() {
     </>
   )
 }
+
+// Dos ramos que asoman por las esquinas de la pantalla, como en la papelería
+const FloresEsquina = () => (
+  <div className="wd-flores" aria-hidden="true">
+    <Hortensia className="wd-ef wd-ef1" seed={13} />
+    <Hortensia className="wd-ef wd-ef2" seed={21} />
+  </div>
+)
 
 // El cierre del 15 más el crédito (en el 15 va en la última foto, que aquí no hay)
 const WCierre = () => <><XCierre /><HechoPor /></>
@@ -137,11 +132,11 @@ export default function Wedding() {
 
   return (
     <>
-      <Deck sections={sections} musica={cfg.musica} className="tpl-xv tpl-wedding" bloqueado={!abierto}><XDecoracion /></Deck>
+      <Deck sections={sections} musica={cfg.musica} className="tpl-xv tpl-wedding" bloqueado={!abierto}><XDecoracion /><FloresEsquina /></Deck>
       {!abierto && (
         <Sobre
-          listo para={nombre} monograma={cfg.monograma || `${cfg.novio?.[0] || ''}${cfg.novia?.[0] || ''}`} tema={TEMA_SOBRE}
-          linea={cfg.eyebrow || 'Nos casamos'} titulo={cfg.novio && cfg.novia ? `${cfg.novio} & ${cfg.novia}` : event?.titulo}
+          listo para={nombre} monograma={cfg.monograma || `${cfg.novio?.[0] || ''}${cfg.novia?.[0] || ''}`} tema={TEMA_SOBRE} grabado={<Grabado />} adorno={<Hortensia className="wd-sobre-flor" seed={5} />}
+          linea={cfg.eyebrow || 'Nos casamos'} titulo={cfg.novio && cfg.novia ? `${cfg.novio} & ${cfg.novia.replace(/ /g, '\u00a0')}` : event?.titulo}
           fecha={event?.fecha ? `${fechaCorta(event.fecha)} · ${new Date(event.fecha).getFullYear()}` : ''}
           onAbierto={() => setAbierto(true)}
         />

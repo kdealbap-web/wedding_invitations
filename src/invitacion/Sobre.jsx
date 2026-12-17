@@ -25,6 +25,8 @@ import './sobre.css'
 //   para       → nombre del invitado (el sobrescrito, a mano)
 //   monograma  → lo que lleva el lacre (15, M…)
 //   linea / titulo / nombre / fecha → la presentación que trae la tarjeta
+//   grabado    → <g> opcional estampado en el papel (coordenadas del cuerpo, 525 × 725)
+//   adorno     → lo que va arriba en la tarjeta en vez de la corona
 //   onAbierto  → se llama al terminar el fundido (aquí se desmonta el sobre)
 // Ese toque es la primera interacción del invitado: YoutubeBtn engancha el mismo
 // gesto (pointerdown/touchend en window) para arrancar la música.
@@ -247,7 +249,7 @@ export function tallaPara(nombre = '') {
   return Math.max(5.6, Math.min(9.4, porPalabra, porTotal))
 }
 
-export default function Sobre({ listo = false, para, monograma = '15', linea, titulo, nombre, fecha, tema, onAbierto }) {
+export default function Sobre({ listo = false, para, monograma = '15', linea, titulo, nombre, fecha, tema, grabado, adorno, onAbierto }) {
   const [fase, setFase] = useState('cerrado')   // cerrado → abre → crece → sale
   const [rz] = useState(ruido)
   const [lacreUrl, setLacreUrl] = useState(null)   // null: pintándose · '' : falló, va el filtro SVG
@@ -417,6 +419,7 @@ export default function Sobre({ listo = false, para, monograma = '15', linea, ti
                   <svg viewBox="0 0 525 319" overflow="visible">
                     <path className="s-sol-sombra" d={SOLAPA} transform="translate(3 5)" filter="url(#sb-f-sombra)" />
                     <Papel d={SOLAPA} />
+                    {grabado && <><clipPath id="sb-c-solapa"><path d={SOLAPA} /></clipPath><g clipPath="url(#sb-c-solapa)">{grabado}</g></>}
                     <path d="M0 .6L246 299" fill="none" stroke="#fff" strokeOpacity=".55" strokeWidth="1.1" />
                     <path d="M525 .6L279 299" fill="none" stroke="#5a2234" strokeOpacity=".22" strokeWidth="1.1" />
                   </svg>
@@ -441,10 +444,12 @@ export default function Sobre({ listo = false, para, monograma = '15', linea, ti
                   <rect x="24" y="24" width="452" height="652" fill="none" stroke="url(#sb-foil)" strokeWidth="1.3" />
                 </svg>
                 <div className="s-carta-in">
-                  <svg className="s-corona" viewBox="0 0 64 40" aria-hidden="true">
-                    <path d="M6 32 4 12l14 10L32 6l14 16 14-10-2 20z" /><path d="M6 37h52" />
-                    <circle cx="4" cy="9" r="2" /><circle cx="32" cy="3.5" r="2" /><circle cx="60" cy="9" r="2" />
-                  </svg>
+                  {adorno || (
+                    <svg className="s-corona" viewBox="0 0 64 40" aria-hidden="true">
+                      <path d="M6 32 4 12l14 10L32 6l14 16 14-10-2 20z" /><path d="M6 37h52" />
+                      <circle cx="4" cy="9" r="2" /><circle cx="32" cy="3.5" r="2" /><circle cx="60" cy="9" r="2" />
+                    </svg>
+                  )}
                   {linea && <p className="s-c-linea">{linea}</p>}
                   {titulo && <p className="s-c-titulo">{titulo}</p>}
                   {nombre && <p className="s-c-nombre">{nombre}</p>}
@@ -459,6 +464,7 @@ export default function Sobre({ listo = false, para, monograma = '15', linea, ti
                 <defs><clipPath id="sb-c-cuerpo"><path d={CUERPO} /></clipPath></defs>
                 <g clipPath="url(#sb-c-cuerpo)">
                   <rect width="525" height="725" style={{ fill: 'var(--sb-papel)' }} />
+                  {grabado}
                   {/* Cada solapa está a un ángulo distinto de la luz: la izquierda la recibe, la derecha no */}
                   <path d={LADO_I} fill="#fff" opacity=".1" />
                   <path d={LADO_D} fill="#4a1a2c" opacity=".07" />
