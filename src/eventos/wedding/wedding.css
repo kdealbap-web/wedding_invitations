@@ -77,3 +77,24 @@
 .tpl-wedding .xv-det-h{white-space:normal}   /* la hora trae recepción y ceremonia */
 .wd-hora{font-size:clamp(.9rem,3vw,1.1rem);color:var(--tinta-2);text-wrap:balance}
 .tpl-wedding .xv-apellido{text-wrap:balance;letter-spacing:.16em}
+
+/* ─── Tonos a evitar, dentro del slide de vestuario ───
+   Muestras chicas y tachadas: se entiende «estos no» sin leer la nota. */
+.wd-evitar{margin-top:.9rem;width:100%;max-width:640px;padding:.8rem .9rem;border-radius:18px;background:var(--champan);border:1px solid var(--linea)}
+.wd-evitar-c{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem .9rem;margin-top:.2rem}
+.wd-evitar-i{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--fd);font-weight:500;font-size:.95rem;color:var(--tinta)}
+.wd-evitar-i i{position:relative;width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--linea)}
+.wd-evitar-i i::after{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;width:1.5px;background:var(--tinta);transform:translateX(-50%) rotate(45deg);border-radius:1px}
+
+/* ─── Encuadre en móvil, por slide ───
+   Las caras de estas fotos caen a media altura, justo donde se asienta la
+   tarjeta. Cada slide trae en el manifiesto (fondos.xN.movil) si la tarjeta va
+   arriba y cuánto se agranda y sube la foto; llegan como variables de la sección
+   (Deck → vars). Una vertical 2:3 en cualquier teléfono se ve a alto completo,
+   así que la cara cae en la misma fracción del alto en todos los modelos. */
+@media(max-width:1023px){
+  .tpl-xv.tpl-wedding .sec{align-items:var(--al,flex-end);padding-top:var(--pt,0)}
+  .tpl-xv.tpl-wedding .sec-foto{height:var(--alto,100%);top:var(--sube,0)}
+}
+/* El cierre del 15 es una horizontal entera (contain); aquí es vertical y se encuadra como las demás */
+@media(max-width:1023px){.tpl-xv.tpl-wedding #x10 .sec-foto{object-fit:cover}}

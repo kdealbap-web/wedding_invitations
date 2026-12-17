@@ -16,6 +16,7 @@ import AutoPlayBtn from '../components/AutoPlayBtn'
 //               de apertura está abierto encima
 //   panel     → pinta además la foto en un <img.sec-foto> (con `pos` como
 //               object-position); la plantilla decide en su CSS cómo se ve
+//   vars      → variables CSS de la sección (p. ej. el encuadre en móvil); las lee el CSS de la plantilla
 //   musica    → lista de pistas (opcional; sin ellas no hay botón de audio)
 //   className → clase de la plantilla en #app, para sus tokens de color
 //   children  → decoración extra (pétalos, destellos…)
@@ -125,7 +126,7 @@ export default function Deck({ sections, musica, className = '', bloqueado = fal
         if (i === cur)    cls += ' active'
         if (i === exitIdx) cls += ' exiting'
         return (
-          <section key={id} className={cls} id={id} data-label={sec.label}>
+          <section key={id} className={cls} id={id} data-label={sec.label} style={sec.vars}>
             <div className="sec-bg" style={{ backgroundImage: `url('${bg}')`, backgroundPosition: sec.pos }} />
             {sec.panel && <img className="sec-foto" src={bg} alt="" draggable="false" decoding="async" fetchPriority={i === 0 ? 'high' : 'auto'} style={{ objectPosition: sec.pos }} />}
             <div className="sec-ov" style={{ background: ov }} />

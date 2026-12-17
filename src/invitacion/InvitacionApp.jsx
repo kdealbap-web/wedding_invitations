@@ -4,12 +4,18 @@ import { PLANTILLAS } from './plantillas'
 import { Cargador, NoEncontrada, NoActiva, EventoFinalizado } from './Estado'
 import InvitacionCerrada from '../components/InvitacionCerrada'
 import Sobre from './Sobre'
+import { TEMAS_SOBRE, sobreDelHost } from './temasSobre'
 
-// Mientras responde la red se ve el sobre cerrado, sin poder tocarlo todavía. Se
-// recuerda la última plantilla para no enseñárselo a quien viene de la boda.
+// Mientras responde la red se ve el sobre cerrado, sin poder tocarlo todavía, y
+// ya con los colores del evento: el subdominio lo dice y, si no, la última
+// plantilla vista. Sin ninguna de las dos, el sobre por defecto y sin monograma.
 const CLAVE_PLANTILLA = 'inv-plantilla'
 const ultimaPlantilla = () => { try { return localStorage.getItem(CLAVE_PLANTILLA) } catch { return null } }
-const Espera = () => ultimaPlantilla() === 'boda' ? <Cargador /> : <Sobre listo={false} />
+const Espera = () => {
+  const s = sobreDelHost() || { plantilla: ultimaPlantilla(), monograma: ultimaPlantilla() === 'xv' ? '15' : '' }
+  if (s.plantilla === 'boda') return <Cargador />
+  return <Sobre listo={false} tema={TEMAS_SOBRE[s.plantilla]} monograma={s.monograma} />
+}
 
 // ─── La invitación: /i/:token ───
 // Decide qué se ve según lo que responda get-invitation: cargando, link que no
