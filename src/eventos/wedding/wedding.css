@@ -1,0 +1,79 @@
+/* ─── Plantilla de boda «wedding» ───
+   Va encima de xv.css (las dos clases en #app): la maqueta es la del 15 y aquí
+   solo se repinta. Azul empolvado (#C7D6E8) y verde hoja (#D6E2B6) de la pareja,
+   sobre un marfil frío; el oro rosa pasa a plata azulada y el texto a azul tinta.
+   Lo que xv.css escribe con color fijo (no con token) se repisa abajo, regla a regla. */
+
+.tpl-wedding{
+  --marfil:#F8FAFC;                       /* marfil frío */
+  --champan:#EAF0F7;                      /* azul empolvado muy claro */
+  --rubor:#EFF4E4;                        /* verde hoja muy claro */
+  --rosa:#C7D6E8;                         /* powder blue */
+  --hoja:#D6E2B6;                         /* soft leaf */
+  --hoja-dk:#6F8447;                      /* hoja profunda, para trazos */
+  --malva:#3E5C82;                        /* azul profundo: acentos de texto (6,6:1) */
+  --tinta:#1F3046;                        /* azul tinta: texto (13:1) */
+  --tinta-2:#46566B;                      /* texto secundario (7:1) */
+  --acc:#9FB6D1;--acc-dk:#56708F;
+  --gold:#3E5C82;
+  --olive:#5E7240;
+  --metal:linear-gradient(105deg,#a9bed8 0%,#d5e1ee 30%,#f1f5fa 50%,#bccde2 72%,#a9bed8 100%);
+  --metal-txt:linear-gradient(100deg,#2c4565 0%,#41618a 28%,#5a7ba3 50%,#41618a 74%,#2c4565 100%);
+  --linea:rgba(126,154,190,.55);
+  --tarjeta:rgba(248,250,252,.82);
+}
+
+.tpl-xv.tpl-wedding .sec-c{box-shadow:0 0 0 1.5px var(--linea),0 0 0 5px rgba(248,250,252,.4),0 24px 50px -22px rgba(31,48,70,.5)}
+@supports(backdrop-filter:blur(1px)){.tpl-xv.tpl-wedding .sec-c{background:rgba(248,250,252,.74)}}
+.tpl-xv.tpl-wedding .div-line{background:linear-gradient(90deg,transparent,#9fb6d1 60%,#56708f)}
+.tpl-xv.tpl-wedding .div-line:last-child{background:linear-gradient(270deg,transparent,#9fb6d1 60%,#56708f)}
+.tpl-xv.tpl-wedding .div-dot{background:var(--hoja);box-shadow:0 0 0 1px var(--hoja-dk)}
+.tpl-xv.tpl-wedding .btn-acc{color:var(--tinta);box-shadow:0 0 0 1px #9fb6d1,0 6px 16px rgba(62,92,130,.25)}
+.tpl-xv.tpl-wedding .btn-acc:hover{background:linear-gradient(105deg,#b6c9df,#f4f7fb 50%,#b6c9df)}
+.tpl-xv.tpl-wedding #audio-btn,.tpl-xv.tpl-wedding #autoplay-btn,.tpl-xv.tpl-wedding .narr,.tpl-xv.tpl-wedding #nav-pos{background:rgba(248,250,252,.88)}
+.tpl-xv.tpl-wedding #autoplay-btn.active{background:var(--metal);color:var(--tinta);border-color:#9fb6d1}
+.tpl-xv.tpl-wedding .nd-ico{background:rgba(248,250,252,.9)}
+.tpl-xv.tpl-wedding .nd.active .nd-ico{border-color:#8aa3c2;box-shadow:0 0 0 3px rgba(248,250,252,.55)}
+.tpl-xv.tpl-wedding .nd.active .nd-ico svg{stroke:var(--tinta)}
+
+/* Decoración fija: el degradado #xv-metal de XDecoracion, repintado por CSS
+   (stop-color gana al atributo), y los destellos en azul y hoja */
+.tpl-wedding #xv-metal stop:nth-child(1),.tpl-wedding #xv-metal stop:nth-child(5){stop-color:#4f6c92}
+.tpl-wedding #xv-metal stop:nth-child(2),.tpl-wedding #xv-metal stop:nth-child(4){stop-color:#7f9bbf}
+.tpl-wedding #xv-metal stop:nth-child(3){stop-color:#b7c9df}
+.tpl-wedding .xv-marco{border-image:linear-gradient(160deg,rgba(126,154,190,.85),rgba(126,154,190,.12) 40%,rgba(126,154,190,.12) 60%,rgba(126,154,190,.85)) 1}
+.tpl-wedding .xv-chispa{background:linear-gradient(135deg,#ffffff,#a9bed8)}
+.tpl-wedding .xv-chispa:nth-child(3n){background:linear-gradient(135deg,#f6f9ee,#b9c995)}
+
+/* Cuenta regresiva y lista de la tarjeta en verde hoja: el segundo color */
+.tpl-wedding .xv-cd-i{background:var(--rubor);border-color:rgba(111,132,71,.35)}
+.tpl-wedding .xv-miembros li::before{color:var(--hoja-dk)}
+.tpl-wedding .xv-tono-c{box-shadow:0 0 0 1px var(--linea),0 6px 14px rgba(31,48,70,.22)}
+
+/* RSVP */
+.tpl-xv.tpl-wedding .ff input::placeholder{color:#6f7f93}
+.tpl-xv.tpl-wedding .ff input:focus{box-shadow:0 0 0 3px rgba(62,92,130,.18)}
+.tpl-xv.tpl-wedding .choice-lbl.selected{border-color:#9fb6d1;color:var(--tinta)}
+.tpl-xv.tpl-wedding .choice-lbl.selected .choice-radio{border-color:var(--tinta);background:var(--tinta)}
+.tpl-xv.tpl-wedding .member-chk.checked{background:rgba(214,226,182,.45);border-color:var(--hoja-dk)}
+.tpl-xv.tpl-wedding .member-chk.checked .member-check-icon{background:var(--hoja-dk);border-color:var(--hoja-dk)}
+.tpl-xv.tpl-wedding .rsvp-confirmed-badge.soft svg{fill:rgba(199,214,232,.6)}
+
+/* Crédito */
+.tpl-xv.tpl-wedding .hecho-por{--hp-lacre:#9fb6d1;background:rgba(248,250,252,.72);box-shadow:0 0 0 1px var(--linea);margin-top:1.1rem}
+
+/* Escritorio: el panel de la foto con marco plata azulada */
+@media(min-width:1024px){
+  .tpl-xv.tpl-wedding .sec-foto{box-shadow:0 0 0 1.5px #9fb6d1,0 0 0 7px rgba(248,250,252,.4),0 30px 60px -20px rgba(31,48,70,.5)}
+}
+
+/* ─── Hero: la pareja y la hortensia ─── */
+.wd-hortensia{width:76px;height:52px;margin-bottom:.4rem}
+.wd-petalo{fill:#c7d6e8;stroke:#56708f;stroke-width:.45}
+.wd-centro{fill:#3e5c82}
+.wd-hoja{fill:var(--hoja);stroke:var(--hoja-dk);stroke-width:.6}
+.wd-novios{font-size:clamp(2.9rem,12vw,5.6rem);line-height:1.02}
+.wd-y{display:block;font-family:var(--fd);font-style:italic;font-weight:500;font-size:.42em;line-height:1.2;-webkit-text-fill-color:var(--hoja-dk);color:var(--hoja-dk)}
+.tpl-wedding .xv-det-h{white-space:normal}   /* la hora trae recepción y ceremonia */
+.wd-hora{font-size:clamp(.9rem,3vw,1.1rem);color:var(--tinta-2);text-wrap:balance}
+.tpl-wedding .xv-apellido{text-wrap:balance;letter-spacing:.16em}

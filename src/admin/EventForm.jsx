@@ -36,7 +36,7 @@ function escribir(obj, ruta, valor) {
 }
 
 const CAMPOS = [
-  ['plantilla',            'Plantilla',               'boda · xv · …'],
+  ['plantilla',            'Plantilla',               'boda · xv · wedding'],
   ['anfitrion',            'Anfitrión',               'Mauren Obando Mendoza'],
   ['nombre_corto',         'Nombre corto',            'Mauren'],
   ['hora_texto',           'Hora (texto)',            '7:30 p. m.'],
@@ -49,6 +49,9 @@ const CAMPOS = [
   ['vestuario.damas',      'Vestuario · damas',       ''],
   ['regalos.titulo',       'Regalos · título',        'Lluvia de sobres'],
   ['restriccion.titulo',   'Restricción · título',    'Solo jóvenes y adultos'],
+  ['novio',                'Boda · novio',            'Antony'],
+  ['novia',                'Boda · novia',            'María José'],
+  ['monograma',            'Monograma (lacre)',       'AM'],
 ]
 const AREAS = [
   ['mensaje',            'Mensaje'],

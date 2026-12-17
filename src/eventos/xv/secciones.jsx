@@ -14,7 +14,7 @@ const useConfig = () => {
   return { event, cfg: event?.config || {} }
 }
 
-const Orn = () => (
+export const Orn = () => (
   <div className="div-orn"><div className="div-line" /><div className="div-dot" /><div className="div-line" /></div>
 )
 
@@ -63,7 +63,7 @@ const partes = (ms) => {
   return { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 }
 }
 
-function useCuentaRegresiva(iso) {
+export function useCuentaRegresiva(iso) {
   const meta = iso ? new Date(iso).getTime() : null
   const [ahora, setAhora] = useState(() => Date.now())
   useEffect(() => {
@@ -297,7 +297,7 @@ export function XCierre() {
       <p className="xv-eyebrow">Gracias</p>
       <p className="xv-cierre">{cfg.cierre}</p>
       <Orn />
-      <div className="xv-mono"><span>{(cfg.nombre_corto || cfg.anfitrion || '').trim()[0]}</span></div>
+      <div className="xv-mono"><span>{cfg.monograma || (cfg.nombre_corto || cfg.anfitrion || '').trim()[0]}</span></div>
       <p className="xv-apellido">{event?.fecha ? fechaLarga(event.fecha) : ''}</p>
     </>
   )

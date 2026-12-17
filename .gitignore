@@ -48,6 +48,7 @@ src/imagenes_editadas/
 
 # Material de clientes: nombres reales de invitados y fotos originales
 XV MAUREN/
+ANTONY-WEDDING/
 *.zip
 
 # Despliegue manual a Cloudflare: solo local. Publicar = push a master.

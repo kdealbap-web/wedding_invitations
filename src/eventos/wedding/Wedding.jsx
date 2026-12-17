@@ -1,0 +1,140 @@
+import { useMemo, useState } from 'react'
+import { useGuest } from '../../invitacion/GuestContext'
+import Deck from '../../invitacion/Deck'
+import Sobre from '../../invitacion/Sobre'
+import HechoPor from '../../invitacion/HechoPor'
+import { fechaCorta, fechaLarga } from '../../invitacion/fechas'
+import { manifiestoDe, urlFoto } from '../xv/fotos'
+import {
+  XMensaje, XExclusiva, XDetalles, XVestuario, XTonos, XRegalos, XRsvp, XCierre,
+  XDecoracion, Orn, useCuentaRegresiva,
+} from '../xv/secciones'
+import '../xv/xv.css'
+import './wedding.css'
+
+// ─── Plantilla «wedding» ───
+// La misma maqueta del 15 de Mauren (tarjeta esmerilada, panel de foto en
+// escritorio, sobre de apertura) con sello de boda: hero de la pareja,
+// hortensias y su paleta en wedding.css. Todo el texto sale de event.config.
+// Va con las dos clases (tpl-xv tpl-wedding): xv.css pone la maqueta y
+// wedding.css solo repinta, así el 15 no se toca.
+
+const OV_CLARO = 'linear-gradient(170deg,rgba(248,250,252,.24),rgba(214,226,240,.3))'
+const OV_HERO  = 'linear-gradient(to bottom,rgba(248,250,252,.04) 0%,rgba(230,238,246,.12) 55%,rgba(199,214,232,.38) 100%)'
+const OV_FORM  = 'linear-gradient(170deg,rgba(248,250,252,.55),rgba(214,226,240,.6))'
+
+const ICONOS = {
+  x1:  '<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M9 6l1.5-2h3L15 6"/>',                    // anillos
+  x2:  '<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>',              // biblia abierta
+  x3:  '<path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/>', // boleto
+  x4:  '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',               // lugar
+  x5:  '<path d="M12 2L8 6l4 2 4-2-4-4z"/><path d="M8 6l-4 1v14h16V7l-4-1"/><line x1="12" y1="8" x2="12" y2="20"/>',      // traje
+  x6:  '<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 21a3 3 0 0 1 0-6h2"/>', // paleta
+  x8:  '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',                                  // sobre
+  x9:  '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',                                                  // confirmar
+  x10: '<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/>',                         // corazón
+}
+
+// Sobre de lino azul empolvado, forro verde hoja y lacre plata azulada
+const TEMA_SOBRE = {
+  '--sb-v1': '#41597a', '--sb-v2': '#2b3f5a', '--sb-v3': '#14202f',
+  '--sb-papel': '#dbe5f1', '--sb-papel-2': '#c7d6e8',
+  '--sb-carta': '#fbfcf9',
+  '--sb-forro': '#b9c995', '--sb-forro-2': '#eef3e0',
+  '--sb-cera': '#9fb4cf', '--sb-cera-luz': '#f1f5fa',
+  '--sb-cinta': '#a9bd86', '--sb-cinta-2': '#7d935a',
+  '--sb-tinta': '#22344a', '--sb-tinta-2': '#4f6680',
+  '--sb-script': "'Parisienne',cursive", '--sb-disp': "'Playfair Display',Georgia,serif",
+}
+
+// ─── Hortensia: un ramillete de florecillas de cuatro pétalos con dos hojas ───
+const FLORES = [[32, 14, 1], [22, 18, .9], [42, 18, .9], [27, 26, 1], [37, 26, 1], [32, 20, .8], [18, 27, .8], [46, 27, .8], [32, 31, .9]]
+const Hortensia = () => (
+  <svg className="wd-hortensia" viewBox="0 0 64 44" aria-hidden="true">
+    <path className="wd-hoja" d="M14 38c4-8 11-9 16-7-4 6-10 9-16 7z" />
+    <path className="wd-hoja" d="M50 38c-4-8-11-9-16-7 4 6 10 9 16 7z" />
+    {FLORES.map(([x, y, s], i) => (
+      <g key={i} transform={`translate(${x} ${y}) scale(${s}) rotate(${i * 23})`}>
+        <path className="wd-petalo" d="M0-5c2 0 3 2 0 5-3-3-2-5 0-5zM5 0c0 2-2 3-5 0 3-3 5-2 5 0zM0 5c-2 0-3-2 0-5 3 3 2 5 0 5zM-5 0c0-2 2-3 5 0-3 3-5 2-5 0z" />
+        <circle r=".9" className="wd-centro" />
+      </g>
+    ))}
+  </svg>
+)
+
+function WHero() {
+  const { event } = useGuest()
+  const cfg = event?.config || {}
+  const cd = useCuentaRegresiva(event?.fecha)
+  return (
+    <>
+      <Hortensia />
+      <p className="xv-eyebrow">{cfg.eyebrow || 'Nos casamos'}</p>
+      <h1 className="xv-nombre wd-novios">
+        {cfg.novio}<span className="wd-y">&amp;</span>{cfg.novia}
+      </h1>
+      {cfg.anfitrion && <p className="xv-apellido">{cfg.anfitrion}</p>}
+      <Orn />
+      {event?.fecha && <p className="xv-fecha">{fechaLarga(event.fecha)}</p>}
+      {cfg.hora_texto && <p className="xv-fecha wd-hora">{cfg.hora_texto}</p>}
+      {cd && (
+        <div className="xv-cd" aria-label="Cuenta regresiva">
+          {[['d', 'días'], ['h', 'horas'], ['m', 'min'], ['s', 'seg']].map(([k, l]) => (
+            <div key={k} className="xv-cd-i"><b>{String(cd[k]).padStart(2, '0')}</b><span>{l}</span></div>
+          ))}
+        </div>
+      )}
+    </>
+  )
+}
+
+// El cierre del 15 más el crédito (en el 15 va en la última foto, que aquí no hay)
+const WCierre = () => <><XCierre /><HechoPor /></>
+
+const SECCIONES = [
+  { id: 'x1',  Component: WHero,      label: 'Inicio' },
+  { id: 'x2',  Component: XMensaje,   label: 'Palabra' },
+  { id: 'x3',  Component: XExclusiva, label: 'Tu invitación' },
+  { id: 'x4',  Component: XDetalles,  label: 'Detalles' },
+  { id: 'x5',  Component: XVestuario, label: 'Vestuario',        si: c => c.vestuario },
+  { id: 'x6',  Component: XTonos,     label: 'Tonos reservados', si: c => c.tonos_reservados?.colores?.length },
+  { id: 'x8',  Component: XRegalos,   label: 'Regalos',          si: c => c.regalos },
+  { id: 'x9',  Component: XRsvp,      label: 'Confirma tu asistencia' },
+  { id: 'x10', Component: WCierre,    label: 'Gracias' },
+]
+
+export default function Wedding() {
+  const { event, nombre } = useGuest()
+  const [abierto, setAbierto] = useState(false)
+  const cfg = event?.config || {}
+  const man = manifiestoDe(event?.slug)
+
+  const sections = useMemo(() => {
+    const fotos = man?.fotos || []
+    return SECCIONES.filter(s => !s.si || s.si(cfg)).map((s, i) => {
+      const f = man?.fondos?.[s.id]
+      const sub = cfg.fotos?.[s.id]   // la que subió el admin del evento manda
+      return {
+        id: s.id, Component: s.Component, label: s.label, icon: ICONOS[s.id],
+        bg: (sub?.key && urlFoto(sub.key)) || f?.src || fotos[i % Math.max(fotos.length, 1)] || '',
+        pos: sub?.key ? sub.pos : f?.pos,
+        panel: s.id !== 'x9',
+        ov: s.id === 'x1' ? OV_HERO : s.id === 'x9' ? OV_FORM : OV_CLARO,
+      }
+    })
+  }, [cfg, man])
+
+  return (
+    <>
+      <Deck sections={sections} musica={cfg.musica} className="tpl-xv tpl-wedding" bloqueado={!abierto}><XDecoracion /></Deck>
+      {!abierto && (
+        <Sobre
+          listo para={nombre} monograma={cfg.monograma || `${cfg.novio?.[0] || ''}${cfg.novia?.[0] || ''}`} tema={TEMA_SOBRE}
+          linea={cfg.eyebrow || 'Nos casamos'} titulo={cfg.novio && cfg.novia ? `${cfg.novio} & ${cfg.novia}` : event?.titulo}
+          fecha={event?.fecha ? `${fechaCorta(event.fecha)} · ${new Date(event.fecha).getFullYear()}` : ''}
+          onAbierto={() => setAbierto(true)}
+        />
+      )}
+    </>
+  )
+}

@@ -8,4 +8,5 @@ import { lazy } from 'react'
 export const PLANTILLAS = {
   boda: lazy(() => import('../eventos/boda/Boda.jsx')),
   xv:   lazy(() => import('../eventos/xv/Xv.jsx')),
+  wedding: lazy(() => import('../eventos/wedding/Wedding.jsx')),
 }
