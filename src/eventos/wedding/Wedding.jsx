@@ -96,6 +96,10 @@ const FloresEsquina = () => (
 // El cierre del 15 más el crédito (en el 15 va en la última foto, que aquí no hay)
 const WCierre = () => <><XCierre /><HechoPor /></>
 
+// Si el evento no trae música, suena esta: Can't Help Falling in Love en violín y
+// piano (versión de boda de Paul Hankinson). Arranca al tocar el sello del sobre.
+const MUSICA_BODA = { youtube: 'jh-zyj3HiYQ' }
+
 const SECCIONES = [
   { id: 'x1',  Component: WHero,      label: 'Inicio' },
   { id: 'x2',  Component: XMensaje,   label: 'Palabra' },
@@ -132,7 +136,7 @@ export default function Wedding() {
 
   return (
     <>
-      <Deck sections={sections} musica={cfg.musica} className="tpl-xv tpl-wedding" bloqueado={!abierto}><XDecoracion /><FloresEsquina /></Deck>
+      <Deck sections={sections} musica={cfg.musica || MUSICA_BODA} className="tpl-xv tpl-wedding" bloqueado={!abierto}><XDecoracion /><FloresEsquina /></Deck>
       {!abierto && (
         <Sobre
           listo para={nombre} monograma={cfg.monograma || `${cfg.novio?.[0] || ''}${cfg.novia?.[0] || ''}`} tema={TEMA_SOBRE} grabado={<Grabado />} adorno={<Hortensia className="wd-sobre-flor" seed={5} />}
