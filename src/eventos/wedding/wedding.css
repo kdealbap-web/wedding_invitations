@@ -70,7 +70,7 @@
 }
 
 /* ─── Hero: la pareja y la hortensia ─── */
-.wd-hortensia{width:clamp(96px,26vw,132px);height:auto;margin:-.4rem 0 .1rem;filter:drop-shadow(0 6px 10px rgba(30,53,80,.18))}
+.wd-hortensia{width:clamp(70px,19vw,96px);height:auto;margin:-.3rem 0 .3rem;filter:drop-shadow(0 6px 10px rgba(30,53,80,.16))}
 .wd-novios{font-size:clamp(2.9rem,12vw,5.6rem);line-height:1.02}
 .wd-y{display:block;font-family:var(--fd);font-style:italic;font-weight:500;font-size:.42em;line-height:1.2;-webkit-text-fill-color:var(--hoja-dk);color:var(--hoja-dk)}
 .tpl-wedding .xv-det-h{white-space:normal}   /* la hora trae recepción y ceremonia */
@@ -106,10 +106,11 @@
 .wd-ef1{top:-22px;left:-30px;transform:rotate(165deg)}
 .wd-ef2{bottom:-26px;right:-34px;transform:rotate(-20deg)}
 .tpl-wedding .xv-esq{display:none}            /* la filigrana del 15: aquí las esquinas son flores */
-@media(max-width:500px){.wd-ef{width:140px}.wd-ef1{top:-26px;left:-34px}.wd-ef2{bottom:-30px;right:-40px}}
+/* En el teléfono la tarjeta y la foto ocupan todo: las esquinas tapaban texto y caras */
+@media(max-width:1023px){.wd-flores{display:none}}
 
 /* La hortensia de la tarjeta del sobre, en lugar de la corona del 15 */
-.wd-sobre-flor{width:calc(var(--u) * 26);height:auto;margin-bottom:calc(var(--u) * -1)}
+.wd-sobre-flor{width:calc(var(--u) * 17);height:auto;margin-bottom:calc(var(--u) * 1)}
 
 /* El marco del texto en la tarjeta del sobre: azul en vez de oro rosa */
 #sb-foil stop:nth-child(1),#sb-foil stop:nth-child(5){stop-color:#3b5f8a}
