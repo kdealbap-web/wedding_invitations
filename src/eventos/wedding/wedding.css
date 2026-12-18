@@ -70,7 +70,7 @@
 }
 
 /* ─── Hero: la pareja y la hortensia ─── */
-.wd-hortensia{width:clamp(70px,19vw,96px);height:auto;margin:-.3rem 0 .3rem;filter:drop-shadow(0 6px 10px rgba(30,53,80,.16))}
+.wd-hortensia{width:clamp(104px,30vw,140px);height:auto;margin:-.3rem 0 .3rem;filter:drop-shadow(0 6px 10px rgba(30,53,80,.16))}
 .wd-novios{font-size:clamp(2.9rem,12vw,5.6rem);line-height:1.02}
 .wd-y{display:block;font-family:var(--fd);font-style:italic;font-weight:500;font-size:.42em;line-height:1.2;-webkit-text-fill-color:var(--hoja-dk);color:var(--hoja-dk)}
 .tpl-wedding .xv-det-h{white-space:normal}   /* la hora trae recepción y ceremonia */
@@ -125,15 +125,17 @@
    corte queda oculto; la máscara funde hacia adentro lo que no lo esté. La
    máscara va en coordenadas del recorte, así que se espeja con él. */
 /* z-index -1: la tarjeta es contexto de apilamiento (z-index 2), así que queda sobre su fondo y bajo el texto */
-.tpl-wedding .sec-c>.wd-d{position:absolute;z-index:-1;height:auto;pointer-events:none;user-select:none;width:clamp(92px,24vw,150px)}
-.wd-d-tl{top:-18px;left:-18px}.wd-d-tr{top:-18px;right:-18px}.wd-d-bl{bottom:-12px;left:-14px}.wd-d-br{bottom:-12px;right:-14px}
-.wd-d-esp{transform:scaleX(-1)}
-.wd-d-ramita,.wd-d-lateral{width:clamp(64px,16vw,104px)}
-.wd-d-helecho{width:clamp(96px,24vw,150px);opacity:.92}
+.wd-dd{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit;pointer-events:none}
+.wd-d{position:absolute;height:auto;user-select:none;width:clamp(92px,24vw,150px)}
+.wd-d-tl{top:-16px;left:-16px}.wd-d-tr{top:-16px;right:-16px}.wd-d-bl{bottom:-14px;left:-16px}.wd-d-br{bottom:-14px;right:-16px}
+.wd-d-esp{--sx:-1}.wd-d-espv{--sy:-1}
+.wd-d{transform:scale(var(--sx,1),var(--sy,1))}
+.wd-d-rama{width:clamp(70px,18vw,112px)}
+.wd-d-pie{width:clamp(104px,27vw,168px)}
 .wd-dm-tl{-webkit-mask-image:radial-gradient(farthest-corner at 0 0,#000 55%,transparent 98%);mask-image:radial-gradient(farthest-corner at 0 0,#000 55%,transparent 98%)}
 .wd-dm-tr{-webkit-mask-image:radial-gradient(farthest-corner at 100% 0,#000 55%,transparent 98%);mask-image:radial-gradient(farthest-corner at 100% 0,#000 55%,transparent 98%)}
 .wd-dm-bl{-webkit-mask-image:radial-gradient(farthest-corner at 0 100%,#000 60%,transparent 100%);mask-image:radial-gradient(farthest-corner at 0 100%,#000 60%,transparent 100%)}
-.wd-d-rosas{width:clamp(100px,26vw,160px);-webkit-mask-image:radial-gradient(farthest-corner at 0 0,#000 46%,transparent 74%);mask-image:radial-gradient(farthest-corner at 0 0,#000 46%,transparent 74%)}
+.wd-d-esquina{width:clamp(110px,29vw,176px);-webkit-mask-image:radial-gradient(farthest-corner at 0 0,#000 58%,transparent 92%);mask-image:radial-gradient(farthest-corner at 0 0,#000 58%,transparent 92%)}
 
 /* ─── Paso entre slides: una sola página continua ───
    Las slides de antes esperan arriba (.arriba) y las de después abajo, pegadas a
@@ -152,3 +154,45 @@
 #app.tpl-wedding.arrastrando .sec.vecina{z-index:2;transform:translate3d(0,calc(100% + var(--arr,0px)),0)}
 #app.tpl-wedding.arrastrando .sec.vecina.arriba{transform:translate3d(0,calc(-100% + var(--arr,0px)),0)}
 @media(prefers-reduced-motion:reduce){#app.tpl-wedding .sec,#app.tpl-wedding .sec:not(.active):not(.exiting),#app.tpl-wedding .sec.exiting{transform:none!important;opacity:0}#app.tpl-wedding .sec.active{opacity:1}}
+
+/* Créditos de las fotos de flores (CC BY-SA), al pie del cierre */
+.wd-creditos{margin-top:.6rem;max-width:34rem;padding:.3rem .6rem;border-radius:10px;background:rgba(244,249,254,.86);font-size:.62rem;line-height:1.35;color:var(--tinta-2);opacity:.75;text-align:center}
+
+/* ─── «Desliza para ver más»: pegado al pie de la tarjeta mientras quede contenido debajo ─── */
+.wd-mas{position:sticky;bottom:-1.3rem;z-index:2;align-self:stretch;flex-shrink:0;margin:-2.4rem -1rem -1.3rem;height:3.2rem;display:flex;align-items:flex-end;justify-content:center;padding-bottom:.35rem;
+  background:linear-gradient(to bottom,rgba(240,247,254,0),rgba(240,247,254,.97) 62%);border-radius:0 0 28px 28px;pointer-events:none}
+.wd-mas span{display:inline-flex;align-items:center;gap:.35rem;font-size:.6rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--malva)}
+.wd-mas span::after{content:'';width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);animation:wd-baja 1.4s ease-in-out infinite}
+@keyframes wd-baja{50%{transform:rotate(45deg) translate(2px,0)}}
+@media(prefers-reduced-motion:reduce){.wd-mas span::after{animation:none}}
+
+/* ─── Que todo quepa en el teléfono ───
+   La tarjeta no pasa del 58 % del alto para dejar ver las caras (xv.css), así que
+   en vez de agrandarla se compacta lo que lleva. El RSVP no tiene caras detrás:
+   ahí la tarjeta sí sube hasta casi arriba. Lo que aun así sobre, se desliza
+   dentro y lo avisa .wd-mas. */
+@media(max-width:500px){
+  .tpl-wedding #x9 .sec-c{max-height:calc(100svh - 9.5rem - env(safe-area-inset-bottom))}
+  .tpl-wedding #x5 .xv-detalles{grid-template-columns:1fr 1fr;gap:.5rem}
+  .tpl-wedding #x5 .xv-det{padding:.6rem .5rem!important}
+  .tpl-wedding #x5 .xv-det-t{font-size:.95rem}
+  .tpl-wedding #x5 .sec-title{font-size:2rem;margin-bottom:.1rem}
+  .tpl-wedding .wd-evitar{margin-top:.5rem;padding:.55rem .6rem}
+  .tpl-wedding .wd-evitar-i{font-size:.85rem}
+}
+@media(max-width:500px) and (max-height:760px){
+  .wd-hortensia{width:76px;margin:-.6rem 0 0}
+  .tpl-wedding #x1 .xv-eyebrow{margin-bottom:.2rem}
+  .wd-novios{font-size:2.5rem}
+  .tpl-wedding #x1 .xv-apellido{font-size:.62rem;letter-spacing:.14em}
+  .tpl-wedding #x1 .xv-fecha{font-size:.95rem}
+  .wd-hora{font-size:.82rem}
+  .tpl-wedding #x1 .xv-cd{margin-top:.55rem}
+  .tpl-wedding #x1 .xv-cd-i{min-width:3rem;padding:.32rem .3rem}
+  .tpl-wedding #x1 .xv-cd-i b{font-size:1.25rem}
+  .tpl-wedding .div-orn{margin-top:.35rem;margin-bottom:.35rem}
+  .tpl-wedding #x4 .xv-det{padding:.45rem .7rem!important}
+  .tpl-wedding #x4 .xv-det svg{width:18px;height:18px;margin-bottom:0}
+  .tpl-wedding #x4 .xv-botones{margin-top:.5rem;gap:.3rem}
+  .tpl-wedding #x4 .xv-botones .btn{padding:.42rem .9rem}
+}

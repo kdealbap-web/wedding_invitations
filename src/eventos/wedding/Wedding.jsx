@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useGuest } from '../../invitacion/GuestContext'
 import Deck from '../../invitacion/Deck'
 import Sobre from '../../invitacion/Sobre'
@@ -14,10 +14,9 @@ import '../xv/xv.css'
 import Hortensia from './Hortensia'
 import Grabado from './Grabado'
 import ramo    from './flores/ramo.webp'
-import rosas   from './flores/rosas.webp'
-import helecho from './flores/helecho.webp'
-import ramita  from './flores/ramita.webp'
-import lateral from './flores/lateral.webp'
+import esquina from './flores/esquina.webp'
+import pie     from './flores/pie.webp'
+import rama    from './flores/rama.webp'
 import './wedding.css'
 
 // ─── Plantilla «wedding» ───
@@ -99,39 +98,67 @@ const FloresEsquina = () => (
 )
 
 // ─── Flores en las tarjetas ───
-// Recortes del ramo de acuarela (rosas, helecho, ramita colgante, rama lateral)
-// metidos en una esquina de cada tarjeta, distintos en cada slide. Cada recorte
-// tiene la esquina por la que fue cortado (`de`): esa queda contra el borde de la
-// tarjeta, que la oculta; si va en la otra esquina horizontal, se espeja.
-const RECORTES = { rosas: { src: rosas, de: 'tl' }, helecho: { src: helecho, de: 'bl' }, ramita: { src: ramita, de: 'tl' }, lateral: { src: lateral, de: 'tr' } }
+// Arreglos de flores fotografiadas de verdad (ver flores/CREDITOS en WCierre):
+// hortensias, rosas blancas con sus hojas, nomeolvides, nigella, puschkinia. Van
+// en una esquina de cada tarjeta, distintos en cada slide. Cada arreglo tiene la
+// esquina por la que se apoya (`de`): esa queda contra el borde de la tarjeta, que
+// la oculta; si va en otra esquina, se espeja en horizontal, en vertical o en ambas.
+const RECORTES = { esquina: { src: esquina, de: 'tl' }, pie: { src: pie, de: 'bl' }, rama: { src: rama, de: 'tr' } }
+// Las flores van en una capa del tamaño de la tarjeta con overflow:hidden: sueltas
+// en la tarjeta, lo que asomaba por abajo le sumaba scroll y el dedo, en vez de
+// pasar de slide, desplazaba esos píxeles.
+// Si lo de la tarjeta no cabe (teléfonos bajos, el RSVP), al pie aparece «Desliza
+// para ver más» hasta llegar al final: el scroll interno no se adivina solo.
 const conFlores = (C, deco) => function ConFlores(p) {
+  const capa = useRef(null)
+  const [mas, setMas] = useState(false)
+  useEffect(() => {
+    const c = capa.current?.parentElement
+    if (!c) return
+    const mira = () => setMas(c.scrollHeight - c.clientHeight - c.scrollTop > 8)
+    const ro = new ResizeObserver(mira)
+    ro.observe(c); [...c.children].forEach(n => ro.observe(n))
+    c.addEventListener('scroll', mira, { passive: true })
+    mira()
+    return () => { ro.disconnect(); c.removeEventListener('scroll', mira) }
+  }, [])
   return (
     <>
-      {deco.map(([n, en]) => {
-        const { src, de } = RECORTES[n]
-        return <img key={n + en} className={`wd-d wd-d-${n} wd-d-${en} wd-dm-${de}${de[1] !== en[1] ? ' wd-d-esp' : ''}`} src={src} alt="" aria-hidden="true" draggable="false" />
-      })}
+      <div ref={capa} className="wd-dd" aria-hidden="true">
+        {deco.map(([n, en]) => {
+          const { src, de } = RECORTES[n]
+          return <img key={n + en} className={`wd-d wd-d-${n} wd-d-${en} wd-dm-${de}${de[1] !== en[1] ? ' wd-d-esp' : ''}${de[0] !== en[0] ? ' wd-d-espv' : ''}`} src={src} alt="" draggable="false" />
+        })}
+      </div>
       <C {...p} />
+      {mas && <div className="wd-mas" aria-hidden="true"><span>Desliza para ver más</span></div>}
     </>
   )
 }
 
 // El cierre del 15 más el crédito (en el 15 va en la última foto, que aquí no hay)
-const WCierre = () => <><XCierre /><HechoPor /></>
+const WCierre = () => (
+  <>
+    <XCierre />
+    <HechoPor />
+    {/* CC BY-SA pide el crédito a la vista. Fotos de Wikimedia Commons, recortadas y combinadas */}
+    <p className="wd-creditos">Flores: fotos de Wikimedia Commons por Yercaud-elango, Bff, Neiltond, Filo gèn' (CC BY-SA 4.0) y Wilfredor (CC0); recortadas y combinadas.</p>
+  </>
+)
 
 // Si el evento no trae música, suena esta: Can't Help Falling in Love en violín y
 // piano (versión de boda de Paul Hankinson). Arranca al tocar el sello del sobre.
 const MUSICA_BODA = { youtube: 'jh-zyj3HiYQ' }
 
 const SECCIONES = [
-  { id: 'x1',  Component: conFlores(WHero,      [['rosas', 'tl'], ['lateral', 'tr']]), label: 'Inicio' },
-  { id: 'x2',  Component: conFlores(XMensaje,   [['helecho', 'br']]),                   label: 'Palabra' },
-  { id: 'x3',  Component: conFlores(XExclusiva, [['helecho', 'bl'], ['rosas', 'br']]),  label: 'Tu invitación' },
-  { id: 'x4',  Component: conFlores(XDetalles,  [['rosas', 'tr'], ['helecho', 'bl']]), label: 'Detalles' },
-  { id: 'x5',  Component: conFlores(WVestuario, [['helecho', 'br']]),                   label: 'Vestuario',        si: c => c.vestuario || c.tonos_reservados?.colores?.length },
-  { id: 'x8',  Component: conFlores(XRegalos, [['lateral', 'tr']]),   label: 'Regalos',          si: c => c.regalos },
-  { id: 'x9',  Component: XRsvp,      label: 'Confirma tu asistencia' },
-  { id: 'x10', Component: conFlores(WCierre, [['rosas', 'tl'], ['lateral', 'tr']]),    label: 'Gracias' },
+  { id: 'x1',  Component: conFlores(WHero,      [['esquina', 'tl'], ['rama', 'tr']]), label: 'Inicio' },
+  { id: 'x2',  Component: conFlores(XMensaje,   [['pie', 'br']]),                   label: 'Palabra' },
+  { id: 'x3',  Component: conFlores(XExclusiva, [['pie', 'bl'], ['esquina', 'br']]),  label: 'Tu invitación' },
+  { id: 'x4',  Component: conFlores(XDetalles,  [['esquina', 'tr'], ['pie', 'bl']]), label: 'Detalles' },
+  { id: 'x5',  Component: conFlores(WVestuario, [['pie', 'br'], ['rama', 'tl']]),                   label: 'Vestuario',        si: c => c.vestuario || c.tonos_reservados?.colores?.length },
+  { id: 'x8',  Component: conFlores(XRegalos, [['rama', 'tr']]),   label: 'Regalos',          si: c => c.regalos },
+  { id: 'x9',  Component: conFlores(XRsvp, []),      label: 'Confirma tu asistencia' },
+  { id: 'x10', Component: conFlores(WCierre, [['pie', 'bl']]),    label: 'Gracias' },
 ]
 
 export default function Wedding() {

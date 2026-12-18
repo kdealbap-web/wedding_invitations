@@ -24,10 +24,10 @@ export function cupula(r, n, seed) {
   return fl.sort((a, b) => a.y + a.s * 3 - (b.y + b.s * 3))   // las de abajo tapan a las de arriba
 }
 
-// La flor que se ve: una hortensia de verdad. Es la lámina 438 del Botanical
-// Magazine de Curtis (1799, dominio público, Wikimedia Commons), grabado coloreado
-// a mano: sin el papel, con la flor pasada de rosa a baby blue y las hojas a un
-// verde fresco. Lo de arriba (cupula, FLOR) solo lo usa el grabado del sobre.
+// La flor que se ve: una hortensia fotografiada (Yercaud-elango, CC BY-SA 4.0) con
+// una rosa blanca y sus hojas (Filo gèn', CC BY-SA 4.0) y nomeolvides (Bff, CC BY-SA
+// 4.0), de Wikimedia Commons, recortadas y combinadas. Lo de arriba (cupula, FLOR)
+// solo lo usa el grabado del sobre.
 export default function Hortensia({ className = '' }) {
   return <img className={className} src={foto} alt="" aria-hidden="true" draggable="false" decoding="async" />
 }
