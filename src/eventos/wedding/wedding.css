@@ -135,11 +135,20 @@
 .wd-dm-bl{-webkit-mask-image:radial-gradient(farthest-corner at 0 100%,#000 60%,transparent 100%);mask-image:radial-gradient(farthest-corner at 0 100%,#000 60%,transparent 100%)}
 .wd-d-rosas{width:clamp(100px,26vw,160px);-webkit-mask-image:radial-gradient(farthest-corner at 0 0,#000 46%,transparent 74%);mask-image:radial-gradient(farthest-corner at 0 0,#000 46%,transparent 74%)}
 
-/* ─── Paso entre slides: vertical, como bajar por una página ───
-   La siguiente sube desde abajo y tapa a la anterior, que se corre un poco hacia
-   arriba. Solo translateY (sin scale): en WebKit la escala dejaba la foto suave,
-   por eso xv.css apaga las transformaciones en móvil; esto las vuelve a poner. */
-#app.tpl-wedding .sec,#app.tpl-wedding .sec:not(.active):not(.exiting){opacity:1;transform:translate3d(0,100%,0);transition:transform .85s cubic-bezier(.65,0,.3,1)}
+/* ─── Paso entre slides: una sola página continua ───
+   Las slides de antes esperan arriba (.arriba) y las de después abajo, pegadas a
+   la actual: al pasar, las dos se mueven juntas una pantalla entera, como al hacer
+   scroll en una web. Con el dedo (Deck arrastre) siguen a --arr 1:1 mientras dura
+   .arrastrando, y al soltar la transición sale desde ahí. Solo translate (sin
+   scale): en WebKit la escala dejaba la foto suave (por eso xv.css apaga las
+   transformaciones en móvil; aquí se vuelven a poner). */
+#app.tpl-wedding .sec,#app.tpl-wedding .sec:not(.active):not(.exiting){opacity:1;transform:translate3d(0,100%,0);transition:transform .8s cubic-bezier(.33,1,.68,1)}
+#app.tpl-wedding .sec.arriba:not(.exiting){transform:translate3d(0,-100%,0)}
 #app.tpl-wedding .sec.active{transform:translate3d(0,0,0);z-index:2}
-#app.tpl-wedding .sec.exiting{opacity:1;transform:translate3d(0,-28%,0);z-index:1;transition:transform .85s cubic-bezier(.65,0,.3,1)}
+#app.tpl-wedding .sec.exiting{opacity:1;transform:translate3d(0,100%,0);z-index:2}
+#app.tpl-wedding .sec.exiting.arriba{transform:translate3d(0,-100%,0)}
+#app.tpl-wedding.arrastrando .sec,#app.tpl-wedding.arrastrando .sec:not(.active):not(.exiting){transition:none}
+#app.tpl-wedding.arrastrando .sec.active{transform:translate3d(0,var(--arr,0px),0)}
+#app.tpl-wedding.arrastrando .sec.vecina{z-index:2;transform:translate3d(0,calc(100% + var(--arr,0px)),0)}
+#app.tpl-wedding.arrastrando .sec.vecina.arriba{transform:translate3d(0,calc(-100% + var(--arr,0px)),0)}
 @media(prefers-reduced-motion:reduce){#app.tpl-wedding .sec,#app.tpl-wedding .sec:not(.active):not(.exiting),#app.tpl-wedding .sec.exiting{transform:none!important;opacity:0}#app.tpl-wedding .sec.active{opacity:1}}

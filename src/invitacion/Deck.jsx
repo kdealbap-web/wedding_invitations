@@ -20,7 +20,10 @@ import AutoPlayBtn from '../components/AutoPlayBtn'
 //   musica    → lista de pistas (opcional; sin ellas no hay botón de audio)
 //   className → clase de la plantilla en #app, para sus tokens de color
 //   children  → decoración extra (pétalos, destellos…)
-export default function Deck({ sections, musica, className = '', bloqueado = false, children }) {
+//   arrastre  → la slide sigue al dedo, como una página: las de antes llevan .arriba,
+//               las contiguas .vecina, y mientras se arrastra #app lleva .arrastrando
+//               y --arr (px que lleva el dedo). El movimiento lo pone el CSS de la plantilla.
+export default function Deck({ sections, musica, className = '', bloqueado = false, arrastre = false, children }) {
   const { tipo } = useGuest()
   const [cur, setCur]   = useState(0)
   const [exitIdx, setExitIdx] = useState(null)
@@ -28,6 +31,8 @@ export default function Deck({ sections, musica, className = '', bloqueado = fal
   const transitioning   = useRef(false)
   const toastRef        = useRef(null)
   const touchStart      = useRef({ x: 0, y: 0 })
+  const appRef          = useRef(null)
+  const gesto           = useRef(null)   // arrastre en curso: { x, y, t, modo: null | 'si' | 'no' }
 
   const goTo = useCallback((idx) => {
     if (bloqueado || transitioning.current || idx < 0 || idx >= sections.length) return
@@ -74,8 +79,76 @@ export default function Deck({ sections, musica, className = '', bloqueado = fal
     return () => window.removeEventListener('keydown', onKey)
   }, [next, prev])
 
+  // ¿El dedo (dy = cuánto sube) está desplazando el contenido de la tarjeta en vez de cambiar de slide?
+  const scrollInterno = (dy) => {
+    const c = document.querySelector('.sec.active .sec-c')
+    if (!c) return false
+    const oy = getComputedStyle(c).overflowY
+    if (!((oy === 'auto' || oy === 'scroll') && c.scrollHeight > c.clientHeight + 2)) return false
+    return dy > 0 ? c.scrollTop + c.clientHeight < c.scrollHeight - 2 : c.scrollTop > 0
+  }
+
+  // Arrastre: la slide acompaña al dedo y al soltar pasa o vuelve a su sitio
+  useEffect(() => {
+    if (!arrastre) return
+    const app = appRef.current
+    const onStart = (e) => { gesto.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: performance.now(), modo: null } }
+    const onMove = (e) => {
+      const g = gesto.current
+      if (!g || g.modo === 'no') return
+      const dx = e.touches[0].clientX - g.x, dy = e.touches[0].clientY - g.y
+      if (!g.modo) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return
+        g.modo = !bloqueado && !transitioning.current && Math.abs(dy) > Math.abs(dx) && !scrollInterno(-dy) ? 'si' : 'no'
+        if (g.modo === 'no') return
+        app.classList.add('arrastrando')
+      }
+      e.preventDefault()
+      // En la primera y la última no hay más página: el dedo tira con resistencia, como el rebote del navegador
+      const borde = (dy > 0 && cur === 0) || (dy < 0 && cur === sections.length - 1)
+      app.style.setProperty('--arr', (borde ? dy * 0.3 : dy).toFixed(1) + 'px')
+    }
+    const onEnd = (e) => {
+      const g = gesto.current
+      gesto.current = null
+      if (g?.modo !== 'si') return
+      app.classList.remove('arrastrando')   // la transición vuelve a correr desde donde lo dejó el dedo
+      const dy = e.changedTouches[0].clientY - g.y, v = Math.abs(dy) / (performance.now() - g.t)
+      const borde = (dy > 0 && cur === 0) || (dy < 0 && cur === sections.length - 1)
+      if (!borde && (Math.abs(dy) > window.innerHeight * 0.18 || (v > 0.5 && Math.abs(dy) > 30))) dy < 0 ? next() : prev()
+    }
+    window.addEventListener('touchstart', onStart, { passive: true })
+    window.addEventListener('touchmove',  onMove,  { passive: false })
+    window.addEventListener('touchend',   onEnd,   { passive: true })
+    window.addEventListener('touchcancel', onEnd,  { passive: true })
+    return () => {
+      window.removeEventListener('touchstart', onStart)
+      window.removeEventListener('touchmove',  onMove)
+      window.removeEventListener('touchend',   onEnd)
+      window.removeEventListener('touchcancel', onEnd)
+    }
+  }, [arrastre, bloqueado, cur, sections.length, next, prev])
+
+  // Rueda o trackpad (con arrastre): un gesto, una slide
+  useEffect(() => {
+    if (!arrastre) return
+    let acc = 0, ultimo = 0
+    const onWheel = (e) => {
+      if (e.target.closest?.('.sec-c') && scrollInterno(e.deltaY)) return
+      const ahora = performance.now()
+      if (ahora - ultimo > 250) acc = 0   // un gesto nuevo
+      ultimo = ahora
+      if (transitioning.current) { acc = 0; return }   // la inercia del trackpad no encadena otra
+      acc += e.deltaY
+      if (Math.abs(acc) > 60) { acc > 0 ? next() : prev(); acc = 0 }
+    }
+    window.addEventListener('wheel', onWheel, { passive: true })
+    return () => window.removeEventListener('wheel', onWheel)
+  }, [arrastre, next, prev])
+
   // Swipe — respeta el scroll interno de las secciones desplazables
   useEffect(() => {
+    if (arrastre) return
     const onStart = (e) => {
       touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }
     }
@@ -104,13 +177,13 @@ export default function Deck({ sections, musica, className = '', bloqueado = fal
       window.removeEventListener('touchstart', onStart)
       window.removeEventListener('touchend',   onEnd)
     }
-  }, [next, prev])
+  }, [arrastre, next, prev])
 
   const pct = sections.length > 1 ? (cur / (sections.length - 1)) * 100 : 100
   const icons = Object.fromEntries(sections.map(s => [s.id, s.icon]))
 
   return (
-    <div id="app" className={className}>
+    <div id="app" ref={appRef} className={className}>
       <ProgBar pct={pct} />
       {musica?.youtube
         ? <YoutubeBtn videoId={musica.youtube} />
@@ -125,6 +198,8 @@ export default function Deck({ sections, musica, className = '', bloqueado = fal
         let cls = 'sec'
         if (i === cur)    cls += ' active'
         if (i === exitIdx) cls += ' exiting'
+        if (arrastre && i < cur) cls += ' arriba'
+        if (arrastre && Math.abs(i - cur) === 1) cls += ' vecina'   // sin dar la vuelta: es una página, la última no asoma sobre la primera
         return (
           <section key={id} className={cls} id={id} data-label={sec.label} style={sec.vars}>
             <div className="sec-bg" style={{ backgroundImage: `url('${bg}')`, backgroundPosition: sec.pos }} />

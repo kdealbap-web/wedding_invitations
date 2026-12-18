@@ -159,7 +159,7 @@ export default function Wedding() {
 
   return (
     <>
-      <Deck sections={sections} musica={cfg.musica || MUSICA_BODA} className="tpl-xv tpl-wedding" bloqueado={!abierto}><XDecoracion /><FloresEsquina /></Deck>
+      <Deck sections={sections} musica={cfg.musica || MUSICA_BODA} className="tpl-xv tpl-wedding" bloqueado={!abierto} arrastre><XDecoracion /><FloresEsquina /></Deck>
       {!abierto && (
         <Sobre
           listo para={nombre} monograma={cfg.monograma || `${cfg.novio?.[0] || ''}${cfg.novia?.[0] || ''}`} tema={TEMA_SOBRE} grabado={<Grabado />} sello={man?.sello} ramo={ramo} adorno={<Hortensia className="wd-sobre-flor" seed={5} />}
