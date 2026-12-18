@@ -14,19 +14,20 @@ export const TEMAS_SOBRE = {
     '--sb-tinta': '#43202f', '--sb-tinta-2': '#7b4c58',
     '--sb-script': "'Parisienne',cursive", '--sb-disp': "'Playfair Display',Georgia,serif",
   },
-  // Baby blue tono sobre tono, como los sobres estampados en seco: el fondo, el
-  // papel y el forro son el mismo azul en tres luces; el lacre y la cinta, marfil
+  // Como la IDEA de Antony: el sobre beige sobre una mesa baby blue, el forro en
+  // verde hoja (#D6E2B6), lacre dorado (imagen, prop sello) y cinta marfil
   wedding: {
-    '--sb-v1': '#c6dbef', '--sb-v2': '#a9c6e4', '--sb-v3': '#86a9cf',
-    '--sb-papel': '#c3d9ef', '--sb-papel-2': '#b2cce8',
-    '--sb-carta': '#fbfdff',
-    '--sb-forro': '#e2edf8', '--sb-forro-2': '#f6f9fd',
-    '--sb-cera': '#ebe4d4', '--sb-cera-luz': '#fffdf7',
-    '--sb-cinta': '#f1ece1', '--sb-cinta-2': '#d4cab5',
-    '--sb-tinta': '#24405f', '--sb-tinta-2': '#4d6a8b',
+    '--sb-v1': '#c9dcf0', '--sb-v2': '#a9c6e4', '--sb-v3': '#7f9fc6',
+    '--sb-papel': '#efe5d3', '--sb-papel-2': '#e5d8c1',
+    '--sb-carta': '#fffdf8',
+    '--sb-forro': '#d6e2b6', '--sb-forro-2': '#eef3df',
+    '--sb-cera': '#d9b870', '--sb-cera-luz': '#fff4d6',
+    '--sb-cinta': '#f4eee2', '--sb-cinta-2': '#d6cbb4',
+    '--sb-tinta': '#2b4566', '--sb-tinta-2': '#6b7f62',
     '--sb-luz': '#2c4a6e',
-    '--sb-hondo': '34,62,98', '--sb-penumbra': '46,78,118',   // sombras del interior en azul, no en ciruela
+    '--sb-hondo': '92,74,48', '--sb-penumbra': '110,92,62',   // sombras del interior en sepia, no en ciruela
     '--sb-oro': 'linear-gradient(100deg,#3b5f8a,#5d83b0 28%,#93b4d8 48%,#5d83b0 66%,#3b5f8a)',
+    '--sb-sello': 'calc(var(--sb-w) * .31)',
     '--sb-script': "'Parisienne',cursive", '--sb-disp': "'Playfair Display',Georgia,serif",
   },
 }
@@ -35,6 +36,10 @@ export const TEMAS_SOBRE = {
 // shortcut: una línea por evento con subdominio; si crecen, que lo sirva el Worker.
 const POR_SUBDOMINIO = {
   mauren:           { plantilla: 'xv',      monograma: '15' },
-  antonyymariajose: { plantilla: 'wedding', monograma: 'AM' },
+  antonyymariajose: {
+    plantilla: 'wedding', monograma: 'AM',
+    sello: new URL('../assets/eventos/boda-antony-maria-jose/sello.webp', import.meta.url).href,   // URL, no bytes en el bundle
+    ramo: new URL('../eventos/wedding/flores/ramo.webp', import.meta.url).href,
+  },
 }
 export const sobreDelHost = () => POR_SUBDOMINIO[location.hostname.split('.')[0]] || null

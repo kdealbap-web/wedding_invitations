@@ -21,6 +21,7 @@ import am1 from './am1.jpg'
 import am2 from './am2.jpg'
 import am3 from './am3.jpg'
 import am4 from './am4.jpg'
+import sello from './sello.webp'   // el lacre dorado A&M que mandó Antony
 
 export default {
   fotos: [am1, am3, am2, am4],
@@ -35,4 +36,5 @@ export default {
     x10: { src: am2, pos: '40% 47%', movil: { alto: 135, sube: 35 } },   // cierre: el atardecer otra vez
   },
   retrato: am2,
+  sello,
 }

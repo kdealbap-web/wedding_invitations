@@ -90,6 +90,14 @@
 .s-toque.listo{cursor:pointer}
 .s-toque:focus-visible{outline:1px solid var(--sb-luz);outline-offset:6px}
 
+/* Los ramos (prop ramo): uno cuelga de la esquina de arriba y otro de la de abajo; al abrir se apartan */
+.s-ramo{position:absolute;z-index:6;height:auto;pointer-events:none;user-select:none;filter:drop-shadow(0 calc(var(--u) * 1.2) calc(var(--u) * 1.6) rgba(var(--sb-hondo,60,14,34),.28));transition:opacity .5s ease,transform .7s ease}
+.s-ramo-1{width:58%;left:-24%;top:-9%;transform:rotate(-6deg)}
+.s-ramo-2{width:46%;right:-25%;top:57%;transform:rotate(8deg)}
+.is-abre .s-ramo{opacity:0}
+.is-abre .s-ramo-1{transform:translate(-8%,-4%) rotate(-10deg)}
+.is-abre .s-ramo-2{transform:translate(8%,6%) rotate(12deg)}
+
 /* La cinta de seda que asoma por debajo del lacre */
 .s-cinta{left:21.43%;top:calc(44% - var(--sb-w) * .2857);width:57.14%;aspect-ratio:1;z-index:5;pointer-events:none}
 .s-cinta svg{width:100%;height:100%;overflow:visible}

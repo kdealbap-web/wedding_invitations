@@ -31,7 +31,7 @@ export default function Grabado() {
   return (
     <g fill="none" strokeWidth=".9" strokeLinejoin="round" pointerEvents="none">
       <g stroke="#ffffff" strokeOpacity=".5" transform="translate(-.7 -.7)">{dibujo}</g>
-      <g stroke="#29496f" strokeOpacity=".2" transform="translate(.7 .7)">{dibujo}</g>
+      <g stroke="#6b5434" strokeOpacity=".2" transform="translate(.7 .7)">{dibujo}</g>
     </g>
   )
 }

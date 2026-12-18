@@ -15,7 +15,7 @@ const ultimaPlantilla = () => { try { return localStorage.getItem(CLAVE_PLANTILL
 const Espera = () => {
   const s = sobreDelHost() || { plantilla: ultimaPlantilla(), monograma: ultimaPlantilla() === 'xv' ? '15' : '' }
   if (s.plantilla === 'boda') return <Cargador />
-  return <Sobre listo={false} tema={TEMAS_SOBRE[s.plantilla]} monograma={s.monograma} grabado={s.plantilla === 'wedding' ? <Grabado /> : null} />
+  return <Sobre listo={false} tema={TEMAS_SOBRE[s.plantilla]} monograma={s.monograma} grabado={s.plantilla === 'wedding' ? <Grabado /> : null} sello={s.sello} ramo={s.ramo} />
 }
 
 // ─── La invitación: /i/:token ───

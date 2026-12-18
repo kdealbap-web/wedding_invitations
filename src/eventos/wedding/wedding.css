@@ -1,9 +1,8 @@
 /* ─── Plantilla de boda «wedding» ───
    Va encima de xv.css (las dos clases en #app): la maqueta es la del 15 y aquí
-   solo se repinta. Baby blue tono sobre tono, como pidió la pareja y como los
-   sobres estampados de sus referencias: fondo, tarjetas y acentos son el mismo
-   azul en varias luces, con el texto en azul tinta. El único verde está en las
-   hojas de las hortensias (Hortensia.jsx), donde lo pone la naturaleza.
+   solo se repinta. Baby blue con verde hoja (#D6E2B6), las dos tintas de la pareja:
+   el azul en fondos, tarjetas y texto; el verde salvia en los acentos (rombos,
+   «&», casillas, cuenta regresiva alterna) y en las flores de acuarela.
    Lo que xv.css escribe con color fijo (no con token) se repisa abajo, regla a regla. */
 
 .tpl-wedding{
@@ -11,8 +10,8 @@
   --champan:#E3EEF9;                      /* baby blue muy claro: cajas dentro de la tarjeta */
   --rubor:#DCEAF8;                        /* baby blue claro: la cuenta regresiva */
   --rosa:#BFD8F0;                         /* baby blue */
-  --hoja:#BFD8F0;                         /* (era el verde hoja) acentos chicos */
-  --hoja-dk:#5E86B4;                      /* azul medio: trazos y casillas marcadas */
+  --hoja:#D6E2B6;                         /* soft leaf: el verde de la paleta, acentos chicos */
+  --hoja-dk:#7E9661;                      /* salvia: trazos, «&» y casillas marcadas */
   --malva:#3A6293;                        /* azul profundo: acentos de texto (6,4:1) */
   --tinta:#1E3550;                        /* azul tinta: texto (12:1) */
   --tinta-2:#4A6079;                      /* texto secundario (6,5:1) */
@@ -27,8 +26,8 @@
 
 .tpl-xv.tpl-wedding .sec-c{box-shadow:0 0 0 1.5px var(--linea),0 0 0 5px rgba(248,250,252,.4),0 24px 50px -22px rgba(31,48,70,.5)}
 @supports(backdrop-filter:blur(1px)){.tpl-xv.tpl-wedding .sec-c{background:rgba(240,247,254,.76)}}
-.tpl-xv.tpl-wedding .div-line{background:linear-gradient(90deg,transparent,#a8c7e6 60%,#5679a3)}
-.tpl-xv.tpl-wedding .div-line:last-child{background:linear-gradient(270deg,transparent,#a8c7e6 60%,#5679a3)}
+.tpl-xv.tpl-wedding .div-line{background:linear-gradient(90deg,transparent,#a8c7e6 55%,#9db27c)}
+.tpl-xv.tpl-wedding .div-line:last-child{background:linear-gradient(270deg,transparent,#a8c7e6 55%,#9db27c)}
 .tpl-xv.tpl-wedding .div-dot{background:var(--hoja);box-shadow:0 0 0 1px var(--hoja-dk)}
 .tpl-xv.tpl-wedding .btn-acc{color:var(--tinta);box-shadow:0 0 0 1px #a8c7e6,0 6px 16px rgba(62,92,130,.25)}
 .tpl-xv.tpl-wedding .btn-acc:hover{background:linear-gradient(105deg,#b6c9df,#f4f7fb 50%,#b6c9df)}
@@ -49,6 +48,7 @@
 
 /* Cuenta regresiva y lista de la tarjeta en baby blue */
 .tpl-wedding .xv-cd-i{background:var(--rubor);border-color:var(--linea)}
+.tpl-wedding .xv-cd-i:nth-child(even){background:#e8efd6;border-color:rgba(126,150,97,.45)}   /* azul y verde alternos */
 .tpl-wedding .xv-miembros li::before{color:var(--hoja-dk)}
 .tpl-wedding .xv-tono-c{box-shadow:0 0 0 1px var(--linea),0 6px 14px rgba(31,48,70,.22)}
 
@@ -102,11 +102,12 @@
    Asoman cortadas por el borde, como un ramo apoyado sobre la papelería. Por
    encima de la foto y debajo de los controles; nunca tapan la tarjeta. */
 .wd-flores{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
-.wd-ef{position:absolute;width:clamp(150px,34vw,230px);height:auto;filter:drop-shadow(0 8px 14px rgba(30,53,80,.22))}
-.wd-ef1{top:-22px;left:-30px;transform:rotate(165deg)}
-.wd-ef2{bottom:-26px;right:-34px;transform:rotate(-20deg)}
+.wd-ef{position:absolute;width:clamp(170px,17vw,260px);height:auto;filter:drop-shadow(0 8px 14px rgba(30,53,80,.22))}
+.wd-ef1{top:-6%;left:-3%;transform:rotate(-8deg)}
+.wd-ef2{bottom:-14%;right:-3%;transform:scaleX(-1) rotate(-6deg)}
 .tpl-wedding .xv-esq{display:none}            /* la filigrana del 15: aquí las esquinas son flores */
-/* En el teléfono la tarjeta y la foto ocupan todo: las esquinas tapaban texto y caras */
+/* En el teléfono la tarjeta y la foto ocupan todo: el ramo de pantalla tapaba texto y
+   caras. Ahí las flores van dentro de las tarjetas (abajo). */
 @media(max-width:1023px){.wd-flores{display:none}}
 
 /* La hortensia de la tarjeta del sobre, en lugar de la corona del 15 */
@@ -117,3 +118,28 @@
 #sb-foil stop:nth-child(2),#sb-foil stop:nth-child(4){stop-color:#7fa4cf}
 #sb-foil stop:nth-child(3){stop-color:#cfe1f3}
 .wd-novios + .xv-apellido{margin-top:.7rem}   /* la cola de la «J» de Parisienne bajaba hasta los nombres completos */
+
+/* ─── Flores en las tarjetas (conFlores, Wedding.jsx) ───
+   Un recorte de acuarela en una esquina de la tarjeta, por detrás del texto. La
+   tarjeta tiene overflow:hidden, así que el recorte sale un poco por fuera y su
+   corte queda oculto; la máscara funde hacia adentro lo que no lo esté. La
+   máscara va en coordenadas del recorte, así que se espeja con él. */
+/* z-index -1: la tarjeta es contexto de apilamiento (z-index 2), así que queda sobre su fondo y bajo el texto */
+.tpl-wedding .sec-c>.wd-d{position:absolute;z-index:-1;height:auto;pointer-events:none;user-select:none;width:clamp(92px,24vw,150px)}
+.wd-d-tl{top:-18px;left:-18px}.wd-d-tr{top:-18px;right:-18px}.wd-d-bl{bottom:-12px;left:-14px}.wd-d-br{bottom:-12px;right:-14px}
+.wd-d-esp{transform:scaleX(-1)}
+.wd-d-ramita,.wd-d-lateral{width:clamp(64px,16vw,104px)}
+.wd-d-helecho{width:clamp(96px,24vw,150px);opacity:.92}
+.wd-dm-tl{-webkit-mask-image:radial-gradient(farthest-corner at 0 0,#000 55%,transparent 98%);mask-image:radial-gradient(farthest-corner at 0 0,#000 55%,transparent 98%)}
+.wd-dm-tr{-webkit-mask-image:radial-gradient(farthest-corner at 100% 0,#000 55%,transparent 98%);mask-image:radial-gradient(farthest-corner at 100% 0,#000 55%,transparent 98%)}
+.wd-dm-bl{-webkit-mask-image:radial-gradient(farthest-corner at 0 100%,#000 60%,transparent 100%);mask-image:radial-gradient(farthest-corner at 0 100%,#000 60%,transparent 100%)}
+.wd-d-rosas{width:clamp(100px,26vw,160px);-webkit-mask-image:radial-gradient(farthest-corner at 0 0,#000 46%,transparent 74%);mask-image:radial-gradient(farthest-corner at 0 0,#000 46%,transparent 74%)}
+
+/* ─── Paso entre slides: vertical, como bajar por una página ───
+   La siguiente sube desde abajo y tapa a la anterior, que se corre un poco hacia
+   arriba. Solo translateY (sin scale): en WebKit la escala dejaba la foto suave,
+   por eso xv.css apaga las transformaciones en móvil; esto las vuelve a poner. */
+#app.tpl-wedding .sec,#app.tpl-wedding .sec:not(.active):not(.exiting){opacity:1;transform:translate3d(0,100%,0);transition:transform .85s cubic-bezier(.65,0,.3,1)}
+#app.tpl-wedding .sec.active{transform:translate3d(0,0,0);z-index:2}
+#app.tpl-wedding .sec.exiting{opacity:1;transform:translate3d(0,-28%,0);z-index:1;transition:transform .85s cubic-bezier(.65,0,.3,1)}
+@media(prefers-reduced-motion:reduce){#app.tpl-wedding .sec,#app.tpl-wedding .sec:not(.active):not(.exiting),#app.tpl-wedding .sec.exiting{transform:none!important;opacity:0}#app.tpl-wedding .sec.active{opacity:1}}

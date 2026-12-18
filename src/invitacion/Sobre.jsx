@@ -27,6 +27,8 @@ import './sobre.css'
 //   linea / titulo / nombre / fecha → la presentación que trae la tarjeta
 //   grabado    → <g> opcional estampado en el papel (coordenadas del cuerpo, 525 × 725)
 //   adorno     → lo que va arriba en la tarjeta en vez de la corona
+//   sello      → imagen (con alfa) del lacre, en vez de pintarlo con el monograma
+//   ramo       → imagen (con alfa) de un ramo: va dos veces, en las esquinas del sobre
 //   onAbierto  → se llama al terminar el fundido (aquí se desmonta el sobre)
 // Ese toque es la primera interacción del invitado: YoutubeBtn engancha el mismo
 // gesto (pointerdown/touchend en window) para arrancar la música.
@@ -249,7 +251,7 @@ export function tallaPara(nombre = '') {
   return Math.max(5.6, Math.min(9.4, porPalabra, porTotal))
 }
 
-export default function Sobre({ listo = false, para, monograma = '15', linea, titulo, nombre, fecha, tema, grabado, adorno, onAbierto }) {
+export default function Sobre({ listo = false, para, monograma = '15', linea, titulo, nombre, fecha, tema, grabado, adorno, sello, ramo, onAbierto }) {
   const [fase, setFase] = useState('cerrado')   // cerrado → abre → crece → sale
   const [rz] = useState(ruido)
   const [lacreUrl, setLacreUrl] = useState(null)   // null: pintándose · '' : falló, va el filtro SVG
@@ -331,7 +333,7 @@ export default function Sobre({ listo = false, para, monograma = '15', linea, ti
   }
 
   const cls = ['sobre-root', fase !== 'cerrado' && 'is-abre', (fase === 'crece' || fase === 'sale') && 'is-crece', fase === 'sale' && 'is-sale'].filter(Boolean).join(' ')
-  const lacre = lacreUrl ? <img src={lacreUrl} alt="" draggable="false" /> : lacreUrl === '' ? <Lacre mono={monograma} /> : null
+  const lacre = sello ? <img src={sello} alt="" draggable="false" /> : lacreUrl ? <img src={lacreUrl} alt="" draggable="false" /> : lacreUrl === '' ? <Lacre mono={monograma} /> : null
 
   return (
     <div ref={raiz} className={cls} style={{ ...tema, '--sb-ruido-g': `url(${rz.grano})`, '--sb-ruido-f': `url(${rz.fieltro})` }} role="dialog" aria-label="Tu invitación">
@@ -500,6 +502,7 @@ export default function Sobre({ listo = false, para, monograma = '15', linea, ti
                 <b className={para ? '' : 'espera'}>{para || ' '}</b>
               </div>
 
+              {ramo && <><img className="s-ramo s-ramo-1" src={ramo} alt="" aria-hidden="true" draggable="false" /><img className="s-ramo s-ramo-2" src={ramo} alt="" aria-hidden="true" draggable="false" /></>}
               <div className="s-pieza s-pieza-b" aria-hidden="true">{lacre}</div>
               <button type="button" className={`s-toque${listo ? ' listo' : ''}`} onClick={abrir} disabled={!listo || fase !== 'cerrado'} aria-label={listo ? 'Abrir la invitación' : 'Preparando tu invitación'} />
             </div>

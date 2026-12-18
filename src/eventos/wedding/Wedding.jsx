@@ -13,6 +13,11 @@ import {
 import '../xv/xv.css'
 import Hortensia from './Hortensia'
 import Grabado from './Grabado'
+import ramo    from './flores/ramo.webp'
+import rosas   from './flores/rosas.webp'
+import helecho from './flores/helecho.webp'
+import ramita  from './flores/ramita.webp'
+import lateral from './flores/lateral.webp'
 import './wedding.css'
 
 // ─── Plantilla «wedding» ───
@@ -85,13 +90,31 @@ function WVestuario() {
   )
 }
 
-// Dos ramos que asoman por las esquinas de la pantalla, como en la papelería
+// Dos ramos que asoman por las esquinas de la pantalla, como en la IDEA del sobre
 const FloresEsquina = () => (
   <div className="wd-flores" aria-hidden="true">
-    <Hortensia className="wd-ef wd-ef1" seed={13} />
-    <Hortensia className="wd-ef wd-ef2" seed={21} />
+    <img className="wd-ef wd-ef1" src={ramo} alt="" draggable="false" />
+    <img className="wd-ef wd-ef2" src={ramo} alt="" draggable="false" />
   </div>
 )
+
+// ─── Flores en las tarjetas ───
+// Recortes del ramo de acuarela (rosas, helecho, ramita colgante, rama lateral)
+// metidos en una esquina de cada tarjeta, distintos en cada slide. Cada recorte
+// tiene la esquina por la que fue cortado (`de`): esa queda contra el borde de la
+// tarjeta, que la oculta; si va en la otra esquina horizontal, se espeja.
+const RECORTES = { rosas: { src: rosas, de: 'tl' }, helecho: { src: helecho, de: 'bl' }, ramita: { src: ramita, de: 'tl' }, lateral: { src: lateral, de: 'tr' } }
+const conFlores = (C, deco) => function ConFlores(p) {
+  return (
+    <>
+      {deco.map(([n, en]) => {
+        const { src, de } = RECORTES[n]
+        return <img key={n + en} className={`wd-d wd-d-${n} wd-d-${en} wd-dm-${de}${de[1] !== en[1] ? ' wd-d-esp' : ''}`} src={src} alt="" aria-hidden="true" draggable="false" />
+      })}
+      <C {...p} />
+    </>
+  )
+}
 
 // El cierre del 15 más el crédito (en el 15 va en la última foto, que aquí no hay)
 const WCierre = () => <><XCierre /><HechoPor /></>
@@ -101,14 +124,14 @@ const WCierre = () => <><XCierre /><HechoPor /></>
 const MUSICA_BODA = { youtube: 'jh-zyj3HiYQ' }
 
 const SECCIONES = [
-  { id: 'x1',  Component: WHero,      label: 'Inicio' },
-  { id: 'x2',  Component: XMensaje,   label: 'Palabra' },
-  { id: 'x3',  Component: XExclusiva, label: 'Tu invitación' },
-  { id: 'x4',  Component: XDetalles,  label: 'Detalles' },
-  { id: 'x5',  Component: WVestuario, label: 'Vestuario',        si: c => c.vestuario || c.tonos_reservados?.colores?.length },
-  { id: 'x8',  Component: XRegalos,   label: 'Regalos',          si: c => c.regalos },
+  { id: 'x1',  Component: conFlores(WHero,      [['rosas', 'tl'], ['lateral', 'tr']]), label: 'Inicio' },
+  { id: 'x2',  Component: conFlores(XMensaje,   [['helecho', 'br']]),                   label: 'Palabra' },
+  { id: 'x3',  Component: conFlores(XExclusiva, [['helecho', 'bl'], ['rosas', 'br']]),  label: 'Tu invitación' },
+  { id: 'x4',  Component: conFlores(XDetalles,  [['rosas', 'tr'], ['helecho', 'bl']]), label: 'Detalles' },
+  { id: 'x5',  Component: conFlores(WVestuario, [['helecho', 'br']]),                   label: 'Vestuario',        si: c => c.vestuario || c.tonos_reservados?.colores?.length },
+  { id: 'x8',  Component: conFlores(XRegalos, [['lateral', 'tr']]),   label: 'Regalos',          si: c => c.regalos },
   { id: 'x9',  Component: XRsvp,      label: 'Confirma tu asistencia' },
-  { id: 'x10', Component: WCierre,    label: 'Gracias' },
+  { id: 'x10', Component: conFlores(WCierre, [['rosas', 'tl'], ['lateral', 'tr']]),    label: 'Gracias' },
 ]
 
 export default function Wedding() {
@@ -139,7 +162,7 @@ export default function Wedding() {
       <Deck sections={sections} musica={cfg.musica || MUSICA_BODA} className="tpl-xv tpl-wedding" bloqueado={!abierto}><XDecoracion /><FloresEsquina /></Deck>
       {!abierto && (
         <Sobre
-          listo para={nombre} monograma={cfg.monograma || `${cfg.novio?.[0] || ''}${cfg.novia?.[0] || ''}`} tema={TEMA_SOBRE} grabado={<Grabado />} adorno={<Hortensia className="wd-sobre-flor" seed={5} />}
+          listo para={nombre} monograma={cfg.monograma || `${cfg.novio?.[0] || ''}${cfg.novia?.[0] || ''}`} tema={TEMA_SOBRE} grabado={<Grabado />} sello={man?.sello} ramo={ramo} adorno={<Hortensia className="wd-sobre-flor" seed={5} />}
           linea={cfg.eyebrow || 'Nos casamos'} titulo={cfg.novio && cfg.novia ? `${cfg.novio} & ${cfg.novia.replace(/ /g, '\u00a0')}` : event?.titulo}
           fecha={event?.fecha ? `${fechaCorta(event.fecha)} · ${new Date(event.fecha).getFullYear()}` : ''}
           onAbierto={() => setAbierto(true)}
